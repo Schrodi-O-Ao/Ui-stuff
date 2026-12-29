@@ -1,4 +1,4 @@
-# system24 themes
+# system24 themes (WIP)
 
 Edits of existing themes (originally inspired by [refact0r's system24](https://github.com/refact0r/system24)), kept here so I don't lose them locally.
 
@@ -9,7 +9,6 @@ Edits of existing themes (originally inspired by [refact0r's system24](https://g
 | Discord | `system24-discord.theme.css` | Built-in themes folder (Vencord / BetterDiscord / Equicord) |
 | Obsidian | `system24-obsidian.css` | Vault `.obsidian/snippets/` folder, enable under Settings → Appearance → CSS snippets |
 | GitHub | `system24-github.user.css`, `system24-github.user.js` | Stylus (`.user.css`) and Tampermonkey (`.user.js`) |
-| Notion | `system24-notion.user.css`, `system24-notion.user.js` | Stylus (`.user.css`) and Tampermonkey (`.user.js`) |
 | Reddit | `system24-reddit.user.css`, `system24-reddit.user.js` | Stylus (`.user.css`) and Tampermonkey (`.user.js`) |
 | X / Twitter | `system24-x.user.css`, `system24-x.user.js` | Stylus (`.user.css`) and Tampermonkey (`.user.js`) |
 | Vivaldi | `system24-vivaldi.theme.zip`, `system24-vivaldi.theme.json`, `system24-vivaldi.css` | Settings → Themes → Open Theme for the `.zip` (the `.json` is the readable `settings.json` source). For the full UI mod, enable `Allow for using CSS modifications` in `vivaldi://experiments`, then select the folder containing `system24-vivaldi.css` under Settings → Appearance → Custom UI Modifications. |
