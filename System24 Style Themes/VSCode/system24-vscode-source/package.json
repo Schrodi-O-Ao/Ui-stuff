@@ -1,0 +1,32 @@
+{
+  "name": "system24-obsidian",
+  "displayName": "system24 Obsidian",
+  "description": "A high-contrast black theme with cobalt, ice-blue, sky-blue, and violet syntax accents, adapted from the system24 Obsidian palette.",
+  "version": "1.0.0",
+  "publisher": "system24-themes",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "black",
+    "blue",
+    "violet",
+    "system24",
+    "obsidian"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "system24 Obsidian",
+        "uiTheme": "vs-dark",
+        "path": "./themes/system24-obsidian-color-theme.json"
+      }
+    ]
+  }
+}
