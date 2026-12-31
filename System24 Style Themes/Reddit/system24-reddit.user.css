@@ -1,0 +1,1243 @@
+/* ==UserStyle==
+@name         system24 - Reddit (CSS)
+@namespace    system24-blackout-blue
+@version      5.0.0
+@description  TUI-style paint-only theme for Reddit (Shreddit and Old Reddit) in black, white, grey, cobalt blue, and subtle violet. Install via Stylus alongside system24-reddit.user.js.
+@author       blackout-blue
+==/UserStyle== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
+
+@-moz-document domain("reddit.com"), domain("www.reddit.com"), domain("sh.reddit.com"), domain("old.reddit.com"), domain("new.reddit.com") {
+
+/* ==========================================================================
+   Design system (shared with the system24 GitHub / X / Discord / Obsidian themes)
+
+   rest      black canvas, 1px hairline frames, text #d2d5e0, muted #9499ad
+   hover     background rgba(255,255,255,.10), text #ffffff, 2px clear-blue inset marker
+   selected  background rgba(35,72,204,.36) (solid #2348cc for primary controls),
+             text #ffffff, 3px white inset marker (2px bottom marker for tabs)
+   pressed   #19379e (darker cobalt)          focus  2px outline #64c8ff
+   primary   #2348cc fill, white text         danger white fill, black text
+   disabled  #07070a fill, dashed #3b3e4d border, #686e82 text
+
+   Reddit colours are driven by design tokens that always travel in foreground/background
+   pairs, so a fill and the text on it cannot drift apart. State highlights never invert a
+   row/tab/menu item and never change layout (width/margin/padding stay Reddit's own).
+   ========================================================================== */
+
+:root {
+    --bb-black: #000000;
+    --bb-panel: #07070a;
+    --bb-elevated: #0e0e14;
+    --bb-raised: #14141c;
+    --bb-ink-deep: #060b1d;
+    --bb-ink: #0c1a47;
+    --bb-ink-2: #132a6e;
+    --bb-cobalt: #2348cc;
+    --bb-cobalt-2: #2f56e8;
+    --bb-blue-sky: #64c8ff;
+    --bb-blue-link: #82b1ff;
+    --bb-blue-ice: #c2d6ff;
+    --bb-violet-deep: #1c1442;
+    --bb-violet: #5b46c4;
+    --bb-violet-bright: #a799ff;
+    --bb-violet-soft: #c8bfff;
+    --bb-white: #ffffff;
+    --bb-text: #d2d5e0;
+    --bb-text-dim: #e6e8f0;
+    --bb-muted: #9499ad;
+    --bb-faint: #7a8096;
+    --bb-disabled: #686e82;
+    --bb-border: #5e6275;
+    --bb-border-dim: #3a3d4d;
+    --bb-border-light: #26262e;
+    --bb-hover: rgba(255, 255, 255, 0.10);
+    --bb-selected: rgba(35, 72, 204, 0.36);
+    --bb-font: 'DM Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace;
+}
+
+:root,
+:root:not(.theme-light) .theme-rpl,
+:root:not(.theme-light).theme-rpl,
+:root:not(.theme-light) .theme-beta,
+:root:not(.theme-light).theme-beta,
+.theme-rpl,
+.theme-beta,
+.theme-dark,
+.theme-light,
+shreddit-app,
+shreddit-post,
+shreddit-join-button,
+shreddit-status-pill,
+reddit-header-large,
+reddit-search-large,
+reddit-sidebar-nav,
+faceplate-dropdown-menu,
+faceplate-menu,
+faceplate-dialog,
+faceplate-modal,
+faceplate-tooltip,
+rpl-dropdown,
+rpl-popper,
+body {
+    --color-a-default: #82b1ff !important;
+    --color-a-visited: #a799ff !important;
+    --color-action-downvote: #a799ff !important;
+    --color-action-upvote: #64c8ff !important;
+    --color-avatar-gradient: #2348cc !important;
+    --color-banner-error-text: #000000 !important;
+    --color-brand-background: #2348cc !important;
+    --color-brand-background-hover: #2f56e8 !important;
+    --color-brand-onBackground: #ffffff !important;
+    --color-button-background: #0c1a47 !important;
+    --color-button-background-active: #2348cc !important;
+    --color-button-background-hover: #132a6e !important;
+    --color-button-border: #5e6275 !important;
+    --color-button-content: #e6e8f0 !important;
+    --color-button-overlay-active: rgba(35, 72, 204, 0.36) !important;
+    --color-button-overlay-focus: rgba(255, 255, 255, 0.14) !important;
+    --color-button-primary-background-hover: #2f56e8 !important;
+    --color-coolgray-100: #e6e8f0 !important;
+    --color-coolgray-200: #c6cada !important;
+    --color-coolgray-300: #9499ad !important;
+    --color-coolgray-350: #5e6275 !important;
+    --color-coolgray-400: #7a8096 !important;
+    --color-coolgray-500: #5e6275 !important;
+    --color-coolgray-600: #3a3d4d !important;
+    --color-coolgray-700: #26262e !important;
+    --color-coolgray-800: #14141c !important;
+    --color-coolgray-850: #0e0e14 !important;
+    --color-coolgray-900: #07070a !important;
+    --color-coolgray-950: #000000 !important;
+    --color-danger-background: #ffffff !important;
+    --color-danger-background-disabled: #14141c !important;
+    --color-danger-background-hover: #c2d6ff !important;
+    --color-danger-content: #ffffff !important;
+    --color-danger-content-default: #ffffff !important;
+    --color-danger-content-hover: #c2d6ff !important;
+    --color-danger-onBackground: #000000 !important;
+    --color-downvote-background: #1c1442 !important;
+    --color-downvote-background-disabled: #000000 !important;
+    --color-downvote-background-hover: #5b46c4 !important;
+    --color-downvote-content: #a799ff !important;
+    --color-downvote-content-weak: #c8bfff !important;
+    --color-downvote-disabled: #686e82 !important;
+    --color-downvote-onBackground: #ffffff !important;
+    --color-favorite: #64c8ff !important;
+    --color-global-brand-orangered: #2f56e8 !important;
+    --color-global-focus: #64c8ff !important;
+    --color-global-orangered: #64c8ff !important;
+    --color-global-white: #ffffff !important;
+    --color-green-300: #64c8ff !important;
+    --color-green-400: #64c8ff !important;
+    --color-green-500: #2f56e8 !important;
+    --color-green-600: #19379e !important;
+    --color-identity-admin: #ffffff !important;
+    --color-identity-coins: #c8bfff !important;
+    --color-identity-moderator: #64c8ff !important;
+    --color-identity-op: #82b1ff !important;
+    --color-interactive-background-disabled: #07070a !important;
+    --color-interactive-content-disabled: #686e82 !important;
+    --color-interactive-pressed: rgba(35, 72, 204, 0.45) !important;
+    --color-kiwiGreen-300: #64c8ff !important;
+    --color-kiwiGreen-400: #64c8ff !important;
+    --color-kiwiGreen-500: #64c8ff !important;
+    --color-kiwiGreen-600: #2f56e8 !important;
+    --color-menu-background: #000000 !important;
+    --color-neutral-background: #000000 !important;
+    --color-neutral-background-container: #000000 !important;
+    --color-neutral-background-container-hover: rgba(255, 255, 255, 0.10) !important;
+    --color-neutral-background-container-selected: rgba(35, 72, 204, 0.36) !important;
+    --color-neutral-background-elevated: #14141c !important;
+    --color-neutral-background-hover: rgba(255, 255, 255, 0.10) !important;
+    --color-neutral-background-medium: #07070a !important;
+    --color-neutral-background-selected: rgba(35, 72, 204, 0.36) !important;
+    --color-neutral-background-strong: #14141c !important;
+    --color-neutral-background-weak: #07070a !important;
+    --color-neutral-border: #5e6275 !important;
+    --color-neutral-border-medium: #5e6275 !important;
+    --color-neutral-border-strong: #ffffff !important;
+    --color-neutral-border-weak: #26262e !important;
+    --color-neutral-content: #d2d5e0 !important;
+    --color-neutral-content-disabled: #686e82 !important;
+    --color-neutral-content-strong: #ffffff !important;
+    --color-neutral-content-weak: #9499ad !important;
+    --color-nsfw-background: #ffffff !important;
+    --color-nsfw-content: #000000 !important;
+    --color-online: #64c8ff !important;
+    --color-opacity-50: rgba(0, 0, 0, 0.5) !important;
+    --color-orange-400: #64c8ff !important;
+    --color-orange-500: #2f56e8 !important;
+    --color-orange-600: #2348cc !important;
+    --color-periwinkle-400: #a799ff !important;
+    --color-periwinkle-500: #a799ff !important;
+    --color-pink-400: #c8bfff !important;
+    --color-pink-500: #5b46c4 !important;
+    --color-pizzaRed: #ffffff !important;
+    --color-popover-background: #000000 !important;
+    --color-primary: #82b1ff !important;
+    --color-primary-background: #2348cc !important;
+    --color-primary-background-hover: #2f56e8 !important;
+    --color-primary-background-selected: #ffffff !important;
+    --color-primary-hover: #c2d6ff !important;
+    --color-primary-onBackground: #ffffff !important;
+    --color-primary-onBackground-selected: #000000 !important;
+    --color-primary-visited: #a799ff !important;
+    --color-purple-400: #a799ff !important;
+    --color-purple-500: #5b46c4 !important;
+    --color-red-400: #ffffff !important;
+    --color-red-500: #ffffff !important;
+    --color-red-600: #c2d6ff !important;
+    --color-scrim: rgba(0, 0, 0, 0.85) !important;
+    --color-scrim-background: rgba(0, 0, 0, 0.85) !important;
+    --color-scrim-background-strong: rgba(0, 0, 0, 0.92) !important;
+    --color-secondary-background: #0c1a47 !important;
+    --color-secondary-background-hover: #132a6e !important;
+    --color-secondary-background-selected: #2348cc !important;
+    --color-secondary-onBackground: #ffffff !important;
+    --color-secondary-plain: #c6cada !important;
+    --color-secondary-plain-background-hover: rgba(255, 255, 255, 0.10) !important;
+    --color-secondary-plain-hover: #ffffff !important;
+    --color-secondary-plain-weak: #9499ad !important;
+    --color-spoiler-background: #1c1442 !important;
+    --color-spoiler-content: #c8bfff !important;
+    --color-success-background: #64c8ff !important;
+    --color-success-background-hover: #2f56e8 !important;
+    --color-success-content: #64c8ff !important;
+    --color-success-onBackground: #000000 !important;
+    --color-tone-1: #ffffff !important;
+    --color-tone-2: #d2d5e0 !important;
+    --color-tone-3: #9499ad !important;
+    --color-tone-4: #5e6275 !important;
+    --color-tone-5: #3a3d4d !important;
+    --color-tone-6: #0e0e14 !important;
+    --color-tone-7: #000000 !important;
+    --color-tooltip-background: #060b1d !important;
+    --color-tooltip-content: #ffffff !important;
+    --color-transparent-background-hover: rgba(255, 255, 255, 0.10) !important;
+    --color-ui-border: #5e6275 !important;
+    --color-ui-border-strong: #ffffff !important;
+    --color-ui-border-weak: #26262e !important;
+    --color-ui-canvas: #000000 !important;
+    --color-ui-canvas-primary: #000000 !important;
+    --color-ui-canvas-secondary: #07070a !important;
+    --color-ui-focus: #64c8ff !important;
+    --color-ui-icon: #9499ad !important;
+    --color-upvote-active: #64c8ff !important;
+    --color-upvote-background: #2348cc !important;
+    --color-upvote-background-disabled: #000000 !important;
+    --color-upvote-background-hover: #2f56e8 !important;
+    --color-upvote-content: #64c8ff !important;
+    --color-upvote-content-weak: #c6cada !important;
+    --color-upvote-disabled: #686e82 !important;
+    --color-upvote-onBackground: #ffffff !important;
+    --color-warning-background: #c2d6ff !important;
+    --color-warning-content: #c2d6ff !important;
+    --color-warning-onBackground: #000000 !important;
+    --color-yellow-400: #c2d6ff !important;
+    --color-yellow-500: #c2d6ff !important;
+    --color-yellow-600: #82b1ff !important;
+}
+/* geometry & fonts */
+:root, .theme-rpl, .theme-beta, .theme-dark, .theme-light, shreddit-app, shreddit-post, body {
+    --font-sans: var(--bb-font) !important;
+    --font-mono: var(--bb-font) !important;
+    --font-reddit-sans: var(--bb-font) !important;
+    --font-body: var(--bb-font) !important;
+    --font-heading: var(--bb-font) !important;
+    --font-display: var(--bb-font) !important;
+    --font-button: var(--bb-font) !important;
+    --font-label: var(--bb-font) !important;
+    --font-title: var(--bb-font) !important;
+    --font-ui: var(--bb-font) !important;
+    --font-family: var(--bb-font) !important;
+    --radius-xs: 0px !important;
+    --radius-sm: 0px !important;
+    --radius-md: 0px !important;
+    --radius-lg: 0px !important;
+    --radius-xl: 0px !important;
+    --radius-xxl: 0px !important;
+    --radius-full: 0px !important;
+    --radius-small: 0px !important;
+    --radius-medium: 0px !important;
+    --radius-large: 0px !important;
+    --radius-pill: 0px !important;
+    --radius: 0px !important;
+    --button-border-radius: 0px !important;
+    --elevation-xs: none !important;
+    --elevation-sm: none !important;
+    --elevation-md: none !important;
+    --elevation-lg: none !important;
+    --elevation-xl: none !important;
+    --overlay-opacity: 0.85;
+}
+
+
+/* ==========================================================================
+   Typography, selection, focus & scrollbars
+   ========================================================================== */
+html, body, shreddit-app {
+    background-color: var(--bb-black) !important;
+    color: var(--bb-text) !important;
+    font-family: var(--bb-font) !important;
+    font-weight: 300;
+}
+body, shreddit-app, shreddit-app *, input, textarea, select, button, h1, h2, h3, h4, h5, h6, p, a, span, div, li, code, pre {
+    font-family: var(--bb-font) !important;
+}
+svg.octicon, shreddit-app svg {
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+*, *::before, *::after {
+    border-radius: 0 !important;
+}
+::selection {
+    background-color: var(--bb-cobalt) !important;
+    color: #ffffff !important;
+}
+:focus-visible {
+    outline: 2px solid var(--bb-blue-sky) !important;
+    outline-offset: 1px !important;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin !important;
+        scrollbar-color: #2f56e8 #07070a !important;
+    }
+}
+@supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+        width: 10px !important;
+        height: 10px !important;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--bb-panel) !important;
+        border-left: 1px solid var(--bb-border-light);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--bb-cobalt-2) !important;
+        border: 1px solid var(--bb-blue-link) !important;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--bb-blue-sky) !important;
+        border-color: #ffffff !important;
+    }
+    ::-webkit-scrollbar-thumb:active {
+        background: #ffffff !important;
+        border-color: #ffffff !important;
+    }
+    ::-webkit-scrollbar-corner {
+        background: #000000 !important;
+    }
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+reddit-header-large, reddit-header-small, header.bg-neutral-background, shreddit-app > header {
+    background-color: var(--bb-black) !important;
+    box-shadow: inset 0 -1px 0 var(--bb-border) !important;
+    border: none !important;
+    transition: none;
+}
+reddit-header-large > div, reddit-header-small > div {
+    background-color: var(--bb-black) !important;
+}
+#reddit-logo circle[fill="#FF4500" i], reddit-header-large circle[fill="#FF4500" i] {
+    fill: var(--bb-cobalt-2) !important;
+}
+#reddit-logo path[fill="#FFF" i], #reddit-logo path[fill="#FFFFFF" i],
+reddit-header-large path[fill="#FFF" i], reddit-header-large path[fill="#FFFFFF" i] {
+    fill: #ffffff !important;
+}
+reddit-header-large reddit-search-large {
+    background-color: var(--bb-black) !important;
+    border: 1px solid var(--bb-border) !important;
+    transition: border-color 0.12s ease !important;
+}
+reddit-header-large reddit-search-large:hover {
+    border-color: #ffffff !important;
+}
+reddit-header-large reddit-search-large:focus-within {
+    border-color: var(--bb-blue-sky) !important;
+}
+reddit-header-large reddit-search-large::before,
+reddit-header-large reddit-search-large::after {
+    visibility: hidden !important;
+    background-color: transparent !important;
+}
+.header-buttton, .header-icon-button, .header-avatar, reddit-header-large button, reddit-header-large [role="button"] {
+    background-color: transparent !important;
+    color: var(--bb-muted) !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.header-buttton:hover, .header-icon-button:hover, reddit-header-large button:hover, reddit-header-large [role="button"]:hover {
+    background-color: var(--bb-hover) !important;
+    color: #ffffff !important;
+}
+.header-buttton svg, .header-icon-button svg {
+    color: inherit;
+    fill: currentColor;
+}
+.notification-dot {
+    background-color: var(--bb-blue-sky) !important;
+}
+
+/* ==========================================================================
+   Presence / status indicators
+   Never force black text on a presence element: some are icons painted with
+   currentColor. Tokens (--color-online, --color-green-*, --color-success-*) carry
+   the colour; these rules only make sure a dot/icon is bright, whatever draws it.
+   ========================================================================== */
+:is([data-testid="online-indicator"], .online-indicator, .status-dot, [class*="online-indicator" i], [class*="OnlineIndicator" i],
+    shreddit-status-pill [class*="dot" i], shreddit-status-pill [class*="dot" i]::before, .status-pill::before, .status-pill [class*="dot" i]),
+span[class*="bg-green-400" i], span[class*="bg-green-500" i], span[class*="bg-kiwiGreen-400" i], span[class*="bg-kiwiGreen-500" i],
+span[class*="bg-success-background" i], span[class*="bg-online" i] {
+    background-color: var(--bb-blue-sky) !important;
+    color: var(--bb-blue-sky) !important;
+    fill: var(--bb-blue-sky) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+shreddit-status-pill, .status-pill, [aria-label*="Online status" i][data-testid] {
+    background-color: transparent !important;
+    color: var(--bb-blue-sky) !important;
+}
+shreddit-status-pill[status="offline"], .status-pill--offline, [aria-label*="Online status: offline" i] {
+    color: var(--bb-muted) !important;
+}
+shreddit-status-pill[status="offline"] .status-dot, shreddit-status-pill[status="offline"] [class*="dot" i] {
+    background-color: var(--bb-muted) !important;
+    color: var(--bb-muted) !important;
+    fill: var(--bb-muted) !important;
+}
+svg[data-testid="online-status"], svg.online-status-svg {
+    color: var(--bb-blue-sky) !important;
+}
+svg[data-testid="online-status"] :is(circle, path, rect), svg.online-status-svg :is(circle, path, rect),
+[fill="#46d160" i], [fill="#01a800" i], [fill="#24a0ed" i], [fill="#ff4500" i], [fill="#d93900" i], [fill="#ff8717" i] {
+    fill: var(--bb-blue-sky) !important;
+}
+[stroke="#ff4500" i], [stroke="#d93900" i] {
+    stroke: var(--bb-blue-sky) !important;
+}
+[fill="#ffd635" i], [fill="#ffb000" i], [fill="#ddbd37" i] {
+    fill: var(--bb-blue-ice) !important;
+}
+/* textual identity colours that Reddit sets inline */
+[class*="text-success"], [class*="text-green"], [class*="text-online"],
+[style*="color: rgb(70, 209, 96)"], [style*="color: rgb(1, 168, 0)"], [style*="color: rgb(36, 160, 237)"],
+[class*="moderator"] {
+    color: var(--bb-blue-sky) !important;
+}
+[class*="text-warning"], [class*="text-yellow"], [style*="color: rgb(255, 214, 53)"], [style*="color: rgb(255, 176, 0)"] {
+    color: var(--bb-blue-ice) !important;
+}
+[class*="text-orangered"], [class*="orangered"], [style*="color: rgb(255, 69, 0)"], [style*="color: rgb(217, 57, 0)"] {
+    color: var(--bb-blue-sky) !important;
+}
+/* Light fills always carry dark text (pairs kept together) */
+:is(shreddit-status-pill, [class*="bg-success-background" i], [class*="bg-warning-background" i], [class*="bg-nsfw-background" i], [class*="bg-danger-background" i], .button-danger, .button-primary:active):not(.status-dot) {
+    color: #000000 !important;
+}
+:is([class*="bg-warning-background" i], [class*="bg-danger-background" i], .button-danger) * {
+    color: #000000 !important;
+}
+.shreddit-post-approval-bar, [class*="banner-error"] {
+    color: #000000 !important;
+}
+.shreddit-post-approval-bar *, [class*="banner-error"] * {
+    color: #000000 !important;
+}
+
+/* ==========================================================================
+   Layout panels: left nav, right sidebar, cards
+   ========================================================================== */
+.bg-neutral-background, .bg-neutral-background-weak, .bg-neutral-background-medium, .bg-neutral-background-strong,
+.bg-neutral-background-container, .bg-tone-6, .bg-tone-7, .bg-coolgray-900, .bg-coolgray-950, .bg-coolgray-800,
+.bg-\[color\:var\(--shreddit-content-background\)\], #left-sidebar-container, #left-sidebar, flex-left-nav-container,
+#right-sidebar-container, #main-content, #comment-tree, shreddit-comment-tree, #app-container {
+    background-color: var(--bb-black) !important;
+}
+#left-sidebar, flex-left-nav-container > nav, reddit-sidebar-nav {
+    background-color: var(--bb-black) !important;
+    box-shadow: inset -1px 0 0 var(--bb-border-light) !important;
+}
+#right-sidebar-container aside {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+#right-sidebar-container :is(recent-posts, [aria-label="Community information"], [aria-label="Related communities"],
+    [aria-label="Trending communities"], [aria-label="Popular communities"], shreddit-related-posts,
+    shreddit-recommended-posts, shreddit-subreddit-header, section, .sidebar-card, .community-info, faceplate-tracker[nps]) {
+    background-color: var(--bb-black) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border-light) !important;
+}
+#right-sidebar-container :is(.input-container, .search, .search-input, form) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+#right-sidebar-container input, #right-sidebar-container .input-container input {
+    background-color: var(--bb-black) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-text) !important;
+    caret-color: var(--bb-blue-sky) !important;
+    transition: border-color 0.12s ease !important;
+}
+#right-sidebar-container input:hover {
+    border-color: #ffffff !important;
+}
+#right-sidebar-container input:focus {
+    border-color: var(--bb-blue-sky) !important;
+}
+#main-content > div:has([role="tablist"]), shreddit-feed-page-tabs, shreddit-post[view-context="CommentsPage"] {
+    border-bottom-color: var(--bb-border-light) !important;
+}
+shreddit-feed hr {
+    visibility: hidden !important;
+}
+.community-highlight-card {
+    background-color: var(--bb-black) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border-light) !important;
+}
+
+/* ==========================================================================
+   Posts & comments
+   ========================================================================== */
+shreddit-feed shreddit-post, .Post, .thing, shreddit-post[view-context="CommentsPage"], #main-content > shreddit-post,
+article shreddit-post, shreddit-profile-skeleton .skeleton, .profile-feed-item {
+    background-color: var(--bb-black) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border-light) !important;
+    transition: background-color 0.12s ease !important;
+}
+shreddit-feed shreddit-post:hover, .Post:hover, .thing:hover, .profile-feed-item:hover {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border-light) !important;
+}
+community-highlight-card shreddit-post {
+    box-shadow: none !important;
+}
+shreddit-composer, comment-composer-host, .composer, shreddit-post-credit-bar {
+    background-color: var(--bb-black) !important;
+    border-color: var(--bb-border-light) !important;
+}
+[data-testid="search-result"], .search-result {
+    background-color: transparent !important;
+    border-bottom-color: var(--bb-border-light) !important;
+}
+[data-testid="search-result"]:hover, .search-result:hover {
+    background-color: var(--bb-hover) !important;
+}
+#pdp-credit-bar {
+    background-color: var(--bb-black) !important;
+    border-bottom-color: var(--bb-border-light) !important;
+}
+shreddit-post .post-title h1, shreddit-post-title, shreddit-post [id^="post-title"], .shreddit-post-body h1,
+.search-result h2, .search-result h2 a, .pfi-title a, .recent-list li a, .link-preview-card .lp-title {
+    color: var(--bb-text-dim) !important;
+}
+shreddit-feed shreddit-post:hover :is(.post-title h1, shreddit-post-title, shreddit-post [id^="post-title"]),
+.search-result:hover h2 a, .recent-list li:hover a, .pfi-title:hover a {
+    color: #ffffff !important;
+}
+.comment-header .author, [data-testid="comment_author_icon"] a, [data-testid="post_author_icon"] a, .author, .tagline a.author {
+    color: var(--bb-blue-link) !important;
+}
+.comment-header .author:hover, .author:hover, [data-testid="comment_author_icon"] a:hover {
+    color: var(--bb-white) !important;
+    background-color: var(--bb-hover) !important;
+}
+.badge, .nsfw-badge, .spoiler-badge, shreddit-comment-author-badge .badge, shreddit-post .badge {
+    background-color: var(--bb-ink) !important;
+    color: var(--bb-blue-ice) !important;
+    border: 1px solid rgba(130, 177, 255, 0.45) !important;
+}
+.nsfw-badge, [class*="nsfw" i][class*="badge" i] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+}
+.spoiler-badge, [class*="spoiler" i][class*="badge" i] {
+    background-color: var(--bb-violet-deep) !important;
+    color: var(--bb-violet-soft) !important;
+}
+.badge-op, .badge-moderator, .badge-admin, shreddit-comment-author-badge .badge {
+    background-color: var(--bb-ink) !important;
+    color: var(--bb-blue-ice) !important;
+}
+/* thread lines stay quiet until the comment is hovered */
+[class*="thread-line"], .comment .child, .comment .entry .child {
+    border-color: var(--bb-border-dim) !important;
+}
+shreddit-comment:hover [class*="thread-line"] {
+    border-color: var(--bb-blue-link) !important;
+}
+[class*="skeleton" i], faceplate-loader {
+    background-color: var(--bb-elevated) !important;
+    color: var(--bb-muted) !important;
+}
+
+/* ==========================================================================
+   State: tabs, nav links, menu items
+   ========================================================================== */
+[role="tab"], .composer__tabs [role="tab"], shreddit-feed-page-tabs [role="tab"] {
+    background-color: transparent !important;
+    color: var(--bb-muted) !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    transition: color 0.12s ease, border-color 0.12s ease !important;
+}
+[role="tab"]:not([aria-selected="true"]):hover {
+    color: #ffffff !important;
+    border-bottom-color: var(--bb-blue-link) !important;
+}
+[role="tab"][aria-selected="true"], [role="tab"][aria-selected="true"] * {
+    color: #ffffff !important;
+    border-bottom-color: #ffffff !important;
+}
+[role="tab"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: currentColor !important;
+}
+[role="tab"][aria-selected="true"] [style*="background-color"] {
+    background-color: transparent !important;
+}
+
+#left-sidebar-container a, #left-sidebar-container summary, reddit-sidebar-nav a, reddit-sidebar-nav summary, .nav-link {
+    color: var(--bb-text) !important;
+    border-color: transparent !important;
+    transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease !important;
+}
+#left-sidebar-container a:hover, #left-sidebar-container summary:hover, reddit-sidebar-nav a:hover, reddit-sidebar-nav summary:hover, .nav-link:hover {
+    background-color: var(--bb-hover) !important;
+    color: #ffffff !important;
+    box-shadow: inset 2px 0 0 var(--bb-blue-link) !important;
+}
+#left-sidebar-container a[aria-current="page"], #left-sidebar-container a.active, reddit-sidebar-nav a[aria-current="page"], .nav-link[aria-current="page"] {
+    background-color: var(--bb-selected) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #ffffff !important;
+}
+#left-sidebar-container a[aria-current="page"] *, reddit-sidebar-nav a[aria-current="page"] * {
+    color: #ffffff !important;
+}
+
+[role="menuitem"], [role="option"], faceplate-dropdown-menu li > a, faceplate-dropdown-menu li > button,
+faceplate-dropdown-menu li > div[role="menuitem"], faceplate-menu li > a, faceplate-menu li > button {
+    background-color: var(--bb-black) !important;
+    color: var(--bb-text) !important;
+    border-color: transparent !important;
+    transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease !important;
+}
+[role="menuitem"]:not([aria-disabled="true"]):hover, [role="menuitem"]:not([aria-disabled="true"]):focus-visible,
+[role="option"]:not([aria-disabled="true"]):hover,
+faceplate-dropdown-menu li > a:hover, faceplate-dropdown-menu li > button:hover, faceplate-menu li > a:hover, faceplate-menu li > button:hover {
+    background-color: var(--bb-hover) !important;
+    color: #ffffff !important;
+    box-shadow: inset 2px 0 0 var(--bb-blue-link) !important;
+}
+[role="menuitem"]:not([aria-disabled="true"]):hover *, [role="menuitem"]:not([aria-disabled="true"]):focus-visible *, [role="option"]:not([aria-disabled="true"]):hover * {
+    color: #ffffff !important;
+}
+[role="menuitem"]:not([aria-disabled="true"]):hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+[role="option"]:not([aria-disabled="true"]):hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+[role="menuitem"]:is([aria-checked="true"], [data-active="true"], .selected),
+[role="option"][aria-selected="true"], faceplate-dropdown-menu li > a.selected, .tabmenu li.selected a {
+    background-color: var(--bb-selected) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #ffffff !important;
+}
+[role="menuitem"]:is([aria-checked="true"], [data-active="true"], .selected) *, [role="option"][aria-selected="true"] * {
+    color: #ffffff !important;
+}
+/* text inside white active tab/menu items never needs an inversion now; keep kbd chips legible */
+[role="menuitem"]:hover :is(kbd, [class*="keybindShortcut_"] span, [class*="badge_"]), [role="menuitem"][aria-checked="true"] :is(kbd, [class*="badge_"]) {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-blue-ice) !important;
+}
+[role="menu"] :is([class^="label_"], [class*=" label_"], .menu-item-heading, .dropdown-menu-heading, .divider-label),
+faceplate-menu [class*="heading" i], [role="menu"] h2, [role="menu"] h3 {
+    color: var(--bb-faint) !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+[role="separator"], .dropdown-menu-separator, [role="menu"] hr, faceplate-menu hr {
+    border-bottom: 1px solid var(--bb-border-light) !important;
+}
+[role="menu"] [class*="colorDanger_"], [role="menuitem"][class*="danger" i], [role="menuitem"].is-warning, [role="menuitem"] [class*="text-danger" i] {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Buttons (light DOM; the userscript styles the same variants inside shadow roots)
+   ========================================================================== */
+.button-primary {
+    background-color: var(--bb-cobalt) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-blue-link) !important;
+    color: #ffffff !important;
+}
+.button-primary:hover, .button-primary[aria-pressed="true"]:hover {
+    background-color: var(--bb-cobalt-2) !important;
+    box-shadow: inset 0 0 0 1px #ffffff !important;
+    color: #ffffff !important;
+}
+.button-secondary, .button-tertiary, .button-bordered, .button-faceplate, .button-plain,
+shreddit-join-button, .button.button-join, .button.button-joined {
+    background-color: var(--bb-ink) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border) !important;
+    color: var(--bb-text-dim) !important;
+}
+.button-secondary:hover, .button-tertiary:hover, .button-bordered:hover, .button-faceplate:hover,
+.button.button-join:hover, .button.button-joined:hover {
+    background-color: var(--bb-ink-2) !important;
+    box-shadow: inset 0 0 0 1px #ffffff !important;
+    color: #ffffff !important;
+}
+.button-plain, .more-comments.button-plain {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+.button-plain:hover, .more-comments.button-plain:hover {
+    color: #ffffff !important;
+}
+.button-danger, [class*="button-danger"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: inset 0 0 0 1px #ffffff !important;
+}
+.button-danger:hover, [class*="button-danger"]:hover {
+    background-color: var(--bb-blue-ice) !important;
+    color: #000000 !important;
+}
+.button-primary svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+.button-danger svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #000000 !important;
+}
+/* Disabled: dim box with a dashed frame, never a bright fill with faint text */
+.button:disabled, .button[aria-disabled="true"], button:disabled, button[aria-disabled="true"],
+[role="button"][aria-disabled="true"], .button.button-primary[disabled], .button.button-primary[aria-disabled="true"] {
+    background-color: var(--bb-panel) !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border-dim) !important;
+    border: 1px dashed var(--bb-border-dim) !important;
+    color: var(--bb-disabled) !important;
+    opacity: 0.8 !important;
+    cursor: not-allowed !important;
+}
+.button:disabled *, .button[aria-disabled="true"] * {
+    color: var(--bb-disabled) !important;
+    fill: var(--bb-disabled) !important;
+}
+/* icon-only action buttons in the post/comment bars */
+.action-item, .comment-action-bar .action-item, shreddit-post .action-item {
+    background-color: transparent !important;
+    color: var(--bb-muted) !important;
+    transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+.action-item:hover, .comment-action-bar .action-item:hover {
+    background-color: var(--bb-hover) !important;
+    color: #ffffff !important;
+}
+.action-item[aria-pressed="true"], .action-item[aria-pressed="true"] * {
+    color: var(--bb-blue-sky) !important;
+}
+.action-item svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: currentColor !important;
+}
+
+/* ==========================================================================
+   Flairs, inputs, composer & code
+   ========================================================================== */
+shreddit-post-flair a, shreddit-post-flair span, shreddit-post-flair div, .flair, .linkflairlabel, .comment-header .flair, .flair-default {
+    background-color: var(--bb-ink) !important;
+    color: var(--bb-blue-ice) !important;
+    border-color: rgba(130, 177, 255, 0.45) !important;
+}
+.flair-default:hover, .flair:hover {
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+input, textarea, select, .input-container input, .input-wrapper input, .composer .composer__textarea, .composer__title {
+    background-color: var(--bb-black) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-text) !important;
+    caret-color: var(--bb-blue-sky) !important;
+    transition: border-color 0.12s ease !important;
+}
+input:hover, textarea:hover, select:hover {
+    border-color: #ffffff !important;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--bb-blue-sky) !important;
+}
+.composer, .composer:focus-within, .post-composer {
+    background-color: var(--bb-black) !important;
+    border-color: var(--bb-border) !important;
+}
+.composer:focus-within {
+    border-color: var(--bb-blue-sky) !important;
+}
+input::placeholder, textarea::placeholder, .composer__pseudo, .composer__pseudo * {
+    color: var(--bb-faint) !important;
+}
+.composer__toolbar button, .composer__tabs button {
+    background-color: transparent !important;
+    color: var(--bb-muted) !important;
+}
+.composer__toolbar button:hover {
+    background-color: var(--bb-hover) !important;
+    color: #ffffff !important;
+}
+input[type="range"], input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--bb-cobalt-2) !important;
+}
+[role="switch"] {
+    background-color: var(--bb-raised) !important;
+    border: 2px solid var(--bb-border) !important;
+}
+[role="switch"][aria-checked="true"] {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: #ffffff !important;
+}
+pre, code, .md pre, .md code, .shreddit-post-body pre, .shreddit-post-body code {
+    background-color: var(--bb-ink-deep) !important;
+    border-color: var(--bb-border-light) !important;
+    color: var(--bb-text) !important;
+}
+pre code, .md pre code {
+    border-color: transparent !important;
+}
+blockquote, .md blockquote, .shreddit-post-body blockquote {
+    background-color: rgba(12, 26, 71, 0.22) !important;
+    border-left: 4px solid var(--bb-cobalt) !important;
+    color: var(--bb-text) !important;
+}
+.md :is(h1, h2, h3), .shreddit-post-body h1 {
+    color: #ffffff !important;
+}
+.md a, .shreddit-post-body a, .md a:hover {
+    color: var(--bb-blue-link) !important;
+}
+progress {
+    background-color: #0a1024 !important;
+    border-color: var(--bb-border) !important;
+}
+progress::-webkit-progress-value {
+    background-color: var(--bb-cobalt-2) !important;
+}
+.md table th, .shreddit-post-body table th {
+    background-color: var(--bb-ink-deep) !important;
+    border-color: var(--bb-border-light) !important;
+    color: #ffffff !important;
+}
+.md table td, .shreddit-post-body table td {
+    border-color: var(--bb-border-light) !important;
+}
+mark, .search-result-file-matched-text, mark a, mark code {
+    background-color: var(--bb-blue-sky) !important;
+    color: #000000 !important;
+}
+.md hr, .shreddit-post-body hr {
+    border-bottom: 2px solid var(--bb-border) !important;
+}
+.md img, .shreddit-post-body img {
+    border: 1px solid var(--bb-border-light) !important;
+}
+
+shreddit-gallery-carousel button {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 0 1px var(--bb-border) !important;
+}
+shreddit-gallery-carousel button:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+[role="radiogroup"] label, shreddit-post-poll label {
+    border-color: var(--bb-border) !important;
+}
+[role="radiogroup"] label:hover {
+    border-color: var(--bb-blue-sky) !important;
+}
+progress[role="progressbar"], [role="progressbar"] {
+    background-color: var(--bb-blue-sky) !important;
+}
+
+/* ==========================================================================
+   Overlays, dialogs, menus, popovers & tooltips
+   ========================================================================== */
+[role="menu"], [role="listbox"], [role="dialog"], dialog, faceplate-dropdown-menu, faceplate-menu,
+faceplate-dialog, faceplate-modal, shreddit-overlay-display, shreddit-sort-dropdown, reddit-notifications-dropdown,
+rpl-dropdown, rpl-popper, faceplate-dropdown-menu > div, faceplate-dropdown-menu > ul, faceplate-menu > ul,
+faceplate-dialog dialog, .dialog-layer > div {
+    background-color: var(--bb-black) !important;
+    border: 1px solid var(--bb-border) !important;
+    box-shadow: none !important;
+    color: var(--bb-text) !important;
+}
+faceplate-dialog .dialog-scrim, dialog::backdrop, [class*="scrim" i] {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+}
+faceplate-dialog .dialog-header {
+    border-bottom: 1px solid var(--bb-border-light) !important;
+}
+[role="tooltip"], faceplate-tooltip, faceplate-tooltip [role="tooltip"], .header-tooltip {
+    background-color: var(--bb-ink-deep) !important;
+    border: 1px solid var(--bb-border) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Old Reddit
+   ========================================================================== */
+body, #header, #sr-header-area, .content, .listing, .side, .side .spacer, .footer, .footer .parent, .commentarea, .sitetable, .linkinfo,
+.wiki-page .wiki-page-content, .organic-listing, .listing-organic, #searchexpando, .roundfield, .drop-choices, #moresearchresults, .gold-accent,
+.login-form, .popup, .subreddit .midcol, .thing, .modactionlisting, .generic-table, .md blockquote, .infobar, #header-bottom-left, .side .sidecontentbox, .btn, .morelink, .nextprev, .flat-list.buttons li a {
+    background-color: var(--bb-black) !important;
+    border-color: var(--bb-border-dim) !important;
+}
+body, .content, .thing, .entry, .tagline, .md, .side, .titlebox, .usertext, .comment, .comment .entry, .sitetable, .linkinfo, .login-form label, .bottom, .sidecontentbox .content a,
+#header .pagename, .sr-bar, .dropdown, .drop-choices, .footer, .footer a, .flat-list, .parentComment, .score, .voteWeight, .panel, .linefield, .thing .title, h1, h2, h3 {
+    color: var(--bb-text) !important;
+}
+a:not(.option):not(.morelink), .thing .title, a.title, .md a, .entry .buttons li a, .flat-list.buttons li a, .morecomments a, .wiki-page .wiki-page-content a, .sidebar a, .titlebox a, .sidecontentbox a, .sr-bar a, #header .pagename a, .drop-choices a, .nextprev a, .footer a, .generic-table a, .comment a, .usertext a, .parentComment a, .deepthread a, .morecomments {
+    color: var(--bb-blue-link) !important;
+}
+a:visited, .thing .title:visited, .md a:visited, .entry .buttons li a:visited, .comment a:visited, .sidebar a:visited, .titlebox a:visited, .drop-choices a:visited {
+    color: var(--bb-violet-bright) !important;
+}
+a:hover, .thing .title:hover, .md a:hover, .entry .buttons li a:hover, .sidebar a:hover, .titlebox a:hover, #header .pagename a:hover, .drop-choices a:hover, .nextprev a:hover, .morecomments a:hover, .flat-list.buttons li a:hover {
+    color: #ffffff !important;
+}
+#header, #sr-header-area {
+    background-color: var(--bb-black) !important;
+    border-bottom-color: var(--bb-border-light) !important;
+}
+#header-bottom-left, #header-bottom-right {
+    background-color: var(--bb-black) !important;
+    color: var(--bb-text) !important;
+}
+#header-bottom-right a, #sr-header-area a, .sr-bar a, .user a, .separator {
+    color: var(--bb-muted) !important;
+}
+#sr-header-area a:hover, #header-bottom-right a:hover, .user a:hover {
+    color: #ffffff !important;
+    background-color: var(--bb-hover) !important;
+}
+#header .pagename a {
+    color: #ffffff !important;
+}
+#header .pagename a:hover {
+    color: var(--bb-blue-sky) !important;
+}
+.tabmenu li a {
+    color: var(--bb-muted) !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    transition: color 0.12s ease, border-color 0.12s ease !important;
+}
+.tabmenu li a:hover {
+    color: #ffffff !important;
+    border-bottom-color: var(--bb-blue-link) !important;
+}
+.tabmenu li.selected a, .tabmenu li a[aria-selected="true"], .tabmenu li.selected a * {
+    color: #ffffff !important;
+    border-bottom-color: #ffffff !important;
+}
+.tabmenu.formtab a {
+    border: 1px solid var(--bb-border) !important;
+    color: var(--bb-text) !important;
+    background-color: var(--bb-ink) !important;
+}
+.tabmenu.formtab li.selected a {
+    background-color: var(--bb-cobalt) !important;
+    color: #ffffff !important;
+}
+.link .rank, .rank {
+    color: var(--bb-faint) !important;
+}
+.midcol .arrow {
+    background-image: none !important;
+    background-color: var(--bb-faint) !important;
+    transition: background-color 0.12s ease !important;
+}
+.midcol .arrow.up { clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+.midcol .arrow.up:hover, .midcol .arrow.upmod { background-color: var(--bb-blue-sky) !important; }
+.midcol .arrow.down { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.midcol .arrow.down:hover, .midcol .arrow.downmod { background-color: var(--bb-violet-bright) !important; }
+.score.unvoted, .score { color: var(--bb-muted) !important; }
+.score.likes, .score.visible { color: var(--bb-blue-sky) !important; }
+.score.dislikes { color: var(--bb-violet-bright) !important; }
+.tagline, .tagline .userattrs, .tagline .flair, .domain, .thing .domain, .entry .buttons li, .entry .buttons li .comments, .comment .flat-list.buttons li, .usertext-edit .footer, .parent .usertext .flat-list, .thing time, .edited-timestamp, . moderation, .stickied-tagline, .promoted-tagline, .linkinfo .date, .linkinfo .score, .side .subtitle, .sponsorshipbox, .sidebox .spacer, .morelink .nub {
+    color: var(--bb-muted) !important;
+}
+.tagline a.author, .tagline .author, a.author {
+    color: var(--bb-blue-link) !important;
+}
+.tagline a.author.submitter, .tagline a.author.op {
+    color: var(--bb-blue-ice) !important;
+}
+.tagline a.author.moderator {
+    color: var(--bb-blue-sky) !important;
+}
+.tagline a.author.admin {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+.morecomments a {
+    color: var(--bb-blue-link) !important;
+}
+.flair, .linkflairlabel, .tagline .flair, .side .flair, .userattrs .flair, .comment .flair {
+    background-color: var(--bb-ink) !important;
+    color: var(--bb-blue-ice) !important;
+    border: 1px solid rgba(130, 177, 255, 0.45) !important;
+}
+.expando-button {
+    background-image: none !important;
+    background-color: var(--bb-ink) !important;
+    outline: 1px solid var(--bb-border) !important;
+    outline-offset: -1px !important;
+    position: relative !important;
+    transition: background-color 0.12s ease, outline-color 0.12s ease !important;
+}
+.expando-button::before {
+    content: "+";
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    color: var(--bb-blue-ice) !important;
+    font-weight: 500;
+}
+.expando-button.expanded, .expando-button.expanded:hover {
+    background-color: var(--bb-cobalt) !important;
+    outline-color: var(--bb-blue-link) !important;
+}
+.expando-button.expanded::before {
+    content: "\\2212";
+    color: #ffffff !important;
+}
+.expando-button:hover {
+    outline-color: #ffffff !important;
+}
+.morelink {
+    background-color: var(--bb-cobalt) !important;
+    border-color: var(--bb-blue-link) !important;
+    outline: 1px solid var(--bb-blue-link) !important;
+    outline-offset: -1px !important;
+    transition: background-color 0.12s ease, outline-color 0.12s ease !important;
+}
+.morelink:hover {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: #ffffff !important;
+    outline-color: #ffffff !important;
+}
+.morelink a, .morelink a:hover, .morelink .nub {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+.morelink .nub {
+    visibility: hidden !important;
+}
+.side .spacer input[type=text], .side .search-field input, #search input[type=text], .loginform input, .usertext-edit textarea, .formtabs-content .roundfield textarea,
+.formtabs-content .roundfield input, .roundfield input[type=text], .roundfield textarea, #searchexpando input, input[type=text], input[type=password], textarea, select {
+    background-color: var(--bb-black) !important;
+    border: 1px solid var(--bb-border) !important;
+    color: var(--bb-text) !important;
+    caret-color: var(--bb-blue-sky) !important;
+}
+.side .spacer input[type=text]:hover, .loginform input:hover, input[type=text]:hover, input[type=password]:hover, textarea:hover {
+    border-color: #ffffff !important;
+}
+.side .spacer input[type=text]:focus, input[type=text]:focus, input[type=password]:focus, textarea:focus {
+    border-color: var(--bb-blue-sky) !important;
+}
+input::placeholder, textarea::placeholder {
+    color: var(--bb-faint) !important;
+}
+.btn, button, .save, .submit, .cancel, .btn.primary, .morelink a, .usertext .btn, .commentingas, .btn:not(.primary) {
+    background-color: var(--bb-ink) !important;
+    border: 1px solid var(--bb-border) !important;
+    color: var(--bb-text-dim) !important;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease !important;
+}
+.btn:hover, button:hover, .save:hover, .submit:hover, .btn.primary:hover {
+    background-color: var(--bb-ink-2) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+.btn.primary, .submit, .save, button.primary, .btn:not(.primary).premium-button {
+    background-color: var(--bb-cobalt) !important;
+    border-color: var(--bb-blue-link) !important;
+    color: #ffffff !important;
+}
+.btn.primary:hover, .submit:hover {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: #ffffff !important;
+}
+.btn.critical, .btn.danger, .delete-button .option {
+    background-color: var(--bb-black) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+.btn.critical:hover, .btn.danger:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+.usertext .btn, .usertext-edit .cancel, .btn.removed, .btn.spam, .btn.approve, .btn.remove {
+    background-color: var(--bb-ink) !important;
+}
+.btn:disabled, .btn[disabled], button:disabled, input:disabled, select:disabled, textarea:disabled {
+    background-color: var(--bb-panel) !important;
+    border: 1px dashed var(--bb-border-dim) !important;
+    color: var(--bb-disabled) !important;
+    opacity: 0.72 !important;
+    cursor: not-allowed !important;
+}
+#searchexpando, .infobar, .reddit-infobar, .gold-accent, .sponsorshipbox, .sidebox, .morelink, .loginform, .side .titlebox form.flairselect, .wiki-page .wiki-page-content .md, .wiki-page .pageactions, .wiki-page .wikititle, .linefield, .content.submit .tabmenu, .content.submit .formtabs {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-blue-ice) !important;
+}
+#searchexpando label, .infobar *, .reddit-infobar *, .gold-accent *, .sidebox *, .loginform label, .linefield label {
+    color: var(--bb-blue-ice) !important;
+}
+.infobar a, .gold-accent a, .sidebox a, .loginform a, .linefield a {
+    color: var(--bb-blue-link) !important;
+}
+.nav-buttons .nextprev a, .pagination .nextprev a {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-text-dim) !important;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease !important;
+}
+.nav-buttons .nextprev a:hover, .pagination .nextprev a:hover {
+    background-color: var(--bb-ink-2) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+.usertext-body, .expando .md, .expando, .md-container, .thing .expando, .comment .usertext-body, .usertext-body .md, .child .usertext .md, .wiki-page-content .md, .comment .md, .side .md, .self .usertext-body {
+    background-color: var(--bb-black) !important;
+    color: var(--bb-text) !important;
+    border-color: var(--bb-border-light) !important;
+}
+.fancy-toggle-button .option.add, .fancy-toggle-button .option.remove, .fancy-toggle-button .option {
+    background-color: var(--bb-cobalt) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--bb-blue-link) !important;
+}
+.fancy-toggle-button .option.remove {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-text-dim) !important;
+}
+.fancy-toggle-button .option.add:hover {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+.fancy-toggle-button .option.remove:hover {
+    background-color: var(--bb-ink-2) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+a.morelink, .morelink a, .morelink a:hover, a.morelink:hover {
+    color: #ffffff !important;
+}
+.md table th, .generic-table th, .comment .md table th, .wiki-page .md table th, .side .md table th {
+    background-color: var(--bb-ink-deep) !important;
+    border-color: var(--bb-border-light) !important;
+    color: #ffffff !important;
+}
+.md table td, .generic-table td, .comment .md table td, .wiki-page .md table td {
+    border-color: var(--bb-border-light) !important;
+}
+.md blockquote, .comment .md blockquote, .side .md blockquote, .wiki-page .md blockquote {
+    background-color: rgba(12, 26, 71, 0.22) !important;
+    border-left: 4px solid var(--bb-cobalt) !important;
+    color: var(--bb-text) !important;
+}
+.md pre, .comment .md pre, .usertext-body pre, .wiki-page .md pre, .md code, .comment .md code {
+    background-color: var(--bb-ink-deep) !important;
+    border: 1px solid var(--bb-border-light) !important;
+    color: var(--bb-blue-ice) !important;
+}
+.md pre code, .comment .md pre code {
+    color: var(--bb-text) !important;
+}
+.md hr, .comment .md hr, .wiki-page .md hr, .side .md hr {
+    border-bottom: 2px solid var(--bb-border) !important;
+}
+.md img, .comment .md img, .thing img, .thumbnail, a.thumbnail img {
+    border-color: var(--bb-border-light) !important;
+}
+#header, .titlebox, .sidecontentbox .content, .side .spacer .titlebox, .sidecontentbox, .moderator, .side .titlebox h1 {
+    background-color: var(--bb-black) !important;
+}
+.titlebox h1, .titlebox .redditname, .sidecontentbox h1, .sidecontentbox h2, .side h1, .wikititle, .side .md h1, .side .md h2, .linkinfo .word, .linkinfo .number, .users-online .number, .subscribers .number, .titlebox .users-online, .titlebox .subscribers, .sidecontentbox .content a.author, .moderator a.author, .titlebox .bottom a.author {
+    color: var(--bb-text-dim) !important;
+}
+.titlebox .bottom, .titlebox .age, .titlebox .redditname a, .linkinfo .date, .side .subtitle, .sponsorshipbox, .side .morelink, .sidebox .spacer, .morelink .nub, .wiki-page .wiki-page-content .wiki, .wiki-page .pageactions .wikiaction, .wiki-page .pageactions .wikiaction-current {
+    color: var(--bb-muted) !important;
+}
+.titlebox .redditname a:hover, .titlebox .bottom a:hover, .sidecontentbox .content a:hover, .moderator a:hover, .wiki-page .pageactions .wikiaction:hover {
+    color: #ffffff !important;
+}
+/* headings, message pages and mod listings */
+:is(.md, .usertext-body, .wiki-page-content, .comment, .message, .modactionlisting, .generic-table, .sitetable) :is(h1, h2, h3, h4, h5, h6),
+.message .subject, .message .correspondent, .modactionlisting .description, .modactionlisting .details,
+.comment .noncollapsed .usertext, .thing .entry, .listing-options li.selected a {
+    color: var(--bb-text-dim) !important;
+}
+.message .subject a, .message .correspondent a, .modactionlisting .description a, .comment .showreplies a, .listing-options a {
+    color: var(--bb-blue-link) !important;
+}
+.delete-button .option a, .delete-button .option.error a {
+    background-color: var(--bb-black) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+.delete-button .option a:hover, .delete-button .option.error a:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+.menuarea .dropdown.lightdrop .selected, .menuarea, .commentarea .menuarea, .menuarea .spacer, .menuarea form {
+    color: var(--bb-muted) !important;
+}
+.comment .child, .thing .child {
+    border-left-color: var(--bb-border-light) !important;
+}
+.comment .expand {
+    background-color: transparent !important;
+    color: var(--bb-faint) !important;
+}
+.comment .expand:hover {
+    background-color: var(--bb-hover) !important;
+    color: #ffffff !important;
+}
+
+button:disabled, button[aria-disabled="true"], [role="button"][aria-disabled="true"] {
+    color: var(--bb-disabled) !important;
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+}
