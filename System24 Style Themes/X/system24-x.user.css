@@ -1,0 +1,914 @@
+/* ==UserStyle==
+@name         system24 - X / Twitter (CSS)
+@namespace    system24-blackout-blue
+@version      3.0.0
+@description  TUI-style theme for X (Twitter) in black, white, grey, cobalt blue, and subtle violet. State language shared with the other system24 themes: hover = wash + clear-blue marker, selected = cobalt tint + white marker, no inversions, never paints overlay anchors. Install via Stylus alongside system24-x.user.js.
+@author       blackout-blue
+==/UserStyle== */
+
+/* DM Mono is registered by system24-x.user.js (x.com's CSP blocks Google Fonts stylesheets) */
+
+@-moz-document domain("x.com"), domain("twitter.com") {
+
+/* ==========================================================================
+   Palette + design tokens (covers the legacy client and the --x-* token client)
+   ========================================================================== */
+:root,
+html,
+body,
+body.LightsOut,
+html[data-theme] {
+    color-scheme: dark;
+
+    --bb-black: #000000;
+    --bb-panel: #07070a;
+    --bb-elevated: #0e0e14;
+    --bb-raised: #14141c;
+    --bb-ink-deep: #060b1d;
+    --bb-ink: #0c1a47;
+    --bb-ink-2: #132a6e;
+    --bb-cobalt-3: #19379e;
+    --bb-cobalt: #2348cc;
+    --bb-cobalt-2: #2f56e8;
+    --bb-blue-sky: #64c8ff;
+    --bb-blue-link: #82b1ff;
+    --bb-blue-pale: #9ec5ff;
+    --bb-blue-ice: #c2d6ff;
+    --bb-violet-deep: #1c1442;
+    --bb-violet: #5b46c4;
+    --bb-violet-bright: #a799ff;
+    --bb-violet-soft: #c8bfff;
+    --bb-white: #ffffff;
+    --bb-near: #d2d5e0;
+    --bb-grey: #9499ad;
+    --bb-muted: #7a8096;
+    --bb-disabled: #686e82;
+    --bb-border-light: #26262e;
+    --bb-border-dim: #3a3d4d;
+    --bb-border: #5e6275;
+    --bb-border-active: #8b8fa3;
+    --bb-wash: rgba(255, 255, 255, 0.08);
+    --bb-wash-row: rgba(255, 255, 255, 0.10);
+    --bb-selected: rgba(35, 72, 204, 0.36);
+    --bb-font: 'DM Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace;
+
+    --x-bg-primary: #000000 !important;
+    --x-bg-secondary: var(--bb-panel) !important;
+    --x-bg-tertiary: var(--bb-elevated) !important;
+    --x-bg-quaternary: rgba(255, 255, 255, 0.04) !important;
+    --x-bg-modal: #000000 !important;
+    --x-bg-sheets: var(--bb-panel) !important;
+    --x-bg-inputs: #000000 !important;
+    --x-bg-destructive: rgba(255, 255, 255, 0.12) !important;
+    --x-bg-success: rgba(100, 200, 255, 0.16) !important;
+    --x-bg-info: rgba(35, 72, 204, 0.25) !important;
+    --x-bg-warning: rgba(194, 214, 255, 0.16) !important;
+    --x-bg-subscribe: var(--bb-ink) !important;
+    --x-fg-primary: #d2d5e0 !important;
+    --x-fg-secondary: #9499ad !important;
+    --x-fg-tertiary: #7a8096 !important;
+    --x-fg-inverted: #000000 !important;
+    --x-fg-on-color: #ffffff !important;
+    --x-fg-on-brand: #ffffff !important;
+    --x-fg-brand: var(--bb-blue-link) !important;
+    --x-fg-destructive: #ffffff !important;
+    --x-fg-success: var(--bb-blue-sky) !important;
+    --x-fg-warning: var(--bb-blue-ice) !important;
+    --x-fg-subscribe: var(--bb-violet-bright) !important;
+    --x-border-normal: var(--bb-border) !important;
+    --x-border-divider: var(--bb-border-light) !important;
+    --x-border-hover: var(--bb-border-active) !important;
+    --x-border-active: var(--bb-white) !important;
+    --x-border-media: var(--bb-border-light) !important;
+    --x-border-elevated: var(--bb-border) !important;
+    --x-border-destructive: #ffffff !important;
+    --x-btn-primary: var(--bb-cobalt) !important;
+    --x-btn-primary-hover: var(--bb-cobalt-2) !important;
+    --x-btn-secondary: var(--bb-ink) !important;
+    --x-btn-secondary-hover: var(--bb-ink-2) !important;
+    --x-btn-brand: var(--bb-cobalt) !important;
+    --x-btn-brand-hover: var(--bb-cobalt-2) !important;
+    --x-btn-destructive: #ffffff !important;
+    --x-hover-subtle: rgba(255, 255, 255, 0.08) !important;
+    --x-hover-faint: rgba(255, 255, 255, 0.04) !important;
+    --x-toast-bg: #000000 !important;
+    --x-tooltip-bg: var(--bb-ink-deep) !important;
+    --x-tooltip-fg: #ffffff !important;
+    --x-ring: var(--bb-blue-sky) !important;
+    --x-shadow-sm: none !important;
+    --x-shadow-md: none !important;
+    --x-shadow-lg: none !important;
+    --x-shadow-toast: none !important;
+    --x-shadow-popup: none !important;
+    --border-color: var(--bb-border) !important;
+    --hover-bg-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* ==========================================================================
+   Base typography & geometry
+   ========================================================================== */
+body,
+#react-root {
+    background-color: #000000 !important;
+    color: #d2d5e0 !important;
+}
+body div,
+body span,
+body p,
+body a,
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body input,
+body textarea,
+body button,
+body time,
+body section,
+body article,
+body label,
+body li,
+body blockquote,
+body code,
+body pre,
+body td,
+body th {
+    font-family: var(--bb-font) !important;
+}
+*,
+*::before,
+*::after {
+    border-radius: 0 !important;
+    text-decoration-color: currentColor;
+}
+::selection {
+    background-color: var(--bb-cobalt) !important;
+    color: #ffffff !important;
+}
+:focus-visible {
+    outline: 2px solid var(--bb-blue-sky) !important;
+    outline-offset: 1px !important;
+}
+input,
+textarea,
+[contenteditable="true"] {
+    caret-color: var(--bb-blue-sky) !important;
+}
+input::placeholder,
+textarea::placeholder,
+[data-placeholder]::before {
+    color: #7a8096 !important;
+    opacity: 1;
+}
+
+/* scrollbars: quiet grey, like the other system24 themes */
+::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+#react-root::-webkit-scrollbar,
+#layers ::-webkit-scrollbar,
+[role="menu"]::-webkit-scrollbar,
+[role="listbox"]::-webkit-scrollbar,
+[data-testid="DMDrawer"] ::-webkit-scrollbar,
+[data-testid="GrokDrawer"] ::-webkit-scrollbar {
+    width: 7px !important;
+    height: 7px !important;
+}
+::-webkit-scrollbar-track {
+    background: var(--bb-panel) !important;
+    border-left: 1px solid var(--bb-border-light);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bb-border) !important;
+    border: 1px solid var(--bb-border) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bb-grey) !important;
+    border-color: var(--bb-grey) !important;
+}
+::-webkit-scrollbar-corner {
+    background: #000000 !important;
+}
+
+/* ==========================================================================
+   Layout: columns, cards, seams. Frames never change on hover.
+   ========================================================================== */
+.PageContainer,
+#placeholder,
+#react-root {
+    background-color: #000000 !important;
+}
+header[role="banner"] {
+    background-color: transparent !important;
+    border-color: var(--bb-border-dim) !important;
+}
+[data-testid="primaryColumn"] {
+    background-color: #000000 !important;
+    border-color: var(--bb-border-dim) !important;
+}
+[data-testid="primaryColumn"] > div > div:first-child {
+    border-bottom-color: var(--bb-border-light) !important;
+}
+[data-testid="sidebarColumn"] section {
+    background-color: transparent !important;
+    border-color: var(--bb-border-dim) !important;
+    box-shadow: none !important;
+}
+[data-testid="sidebarColumn"] section > div:first-child {
+    border-bottom-color: var(--bb-border-light) !important;
+}
+/* X's "black" surfaces (Dim/LightsOut) and white fallbacks all rest on the black canvas */
+[style*="background-color: rgb(21, 32, 43)"],
+[style*="background-color: rgb(22, 24, 28)"],
+[style*="background-color: rgb(24, 24, 27)"],
+[style*="background-color: rgb(25, 39, 52)"],
+[style*="background-color: rgb(30, 39, 50)"],
+[style*="background-color: rgb(32, 35, 39)"],
+[style*="background-color: rgb(25, 29, 34)"],
+[style*="background-color: rgb(21, 24, 28)"],
+main[style*="background-color: rgb(255, 255, 255)"],
+header[role="banner"][style*="background-color: rgb(255, 255, 255)"],
+div[data-testid="primaryColumn"][style*="background-color: rgb(255, 255, 255)"],
+div[data-testid="sidebarColumn"][style*="background-color: rgb(255, 255, 255)"] {
+    background-color: #000000 !important;
+}
+/* borders follow the 1px grey language (sidebar cards, dividers, input frames) */
+[style*="border-color: rgb(47, 51, 54)"],
+[style*="border-color: rgb(66, 83, 100)"],
+[style*="border-color: rgb(83, 100, 113)"] {
+    border-color: var(--bb-border-dim) !important;
+}
+.r-1iu2btc,
+[style*="color: rgb(231, 233, 234)"] {
+    color: #d2d5e0 !important;
+}
+[style*="color: rgb(113, 118, 123)"] {
+    color: #9499ad !important;
+}
+
+/* ==========================================================================
+   Tabs (For you / Following, profile tabs, search tabs): marker, never an inversion
+   ========================================================================== */
+[role="tab"] {
+    color: #9499ad !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+[role="tab"] * {
+    color: inherit !important;
+}
+[role="tab"][aria-selected="true"] {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+[role="tab"][aria-selected="true"] * {
+    color: #ffffff !important;
+}
+[role="tab"][aria-selected="true"] [style*="background-color: rgb(29, 155, 240)"],
+[role="tab"][aria-selected="true"] > div > div:last-child {
+    background-color: #ffffff !important;
+}
+[role="tab"]:not([aria-selected="true"]):hover {
+    background-color: var(--bb-wash) !important;
+    color: #ffffff !important;
+}
+[role="tab"]:not([aria-selected="true"]):hover * {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Overlays: paint ONLY boxes that X paints itself (inline background-color).
+   Anchor wrappers (role="dialog"/"Dropdown"/overlay roots without a background)
+   stay transparent - painting them produced a full-viewport black rectangle
+   around the Grok / DM popups in the bottom-right corner.
+   ========================================================================== */
+#layers [role="dialog"],
+#layers [role="menu"],
+#layers [role="listbox"],
+#layers [data-testid],
+#layers > div,
+#layers > div > div {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+#layers :is([role="dialog"], [role="menu"], [role="listbox"], [data-testid="Dropdown"], [data-testid="typeaheadDropdown-0"], [data-testid="HoverCard"], [data-testid="sheetDialog"], [data-testid="confirmationSheetDialog"], [data-testid="GrokDrawer"], [data-testid="toast"]):not([style*="background-color"]),
+#layers [data-overlay]:not([style*="background-color"]) {
+    background-color: initial !important;
+    border-color: transparent !important;
+}
+/* content boxes: black, 1px grey frame, no glow */
+#layers :is([role="dialog"], [role="menu"], [role="listbox"], [data-testid="Dropdown"], [data-testid="typeaheadDropdown-0"], [data-testid="HoverCard"], [data-testid="sheetDialog"], [data-testid="confirmationSheetDialog"], [data-testid="GrokDrawer"], [data-testid="toast"])[style*="background-color"],
+#layers [data-testid="DMDrawer"],
+#layers [data-testid="GrokDrawer"],
+#layers [data-testid="HoverCard"] > div[style*="background-color"],
+#layers [data-testid="Dropdown"] > div[style*="background-color"] {
+    background-color: #000000 !important;
+    border: 1px solid var(--bb-border) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+/* the compose / display dialogs sit on a dimmed backdrop: keep it dim, not black */
+#layers [data-overlay][style*="rgba(91, 112, 131"] {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+#layers [role="dialog"][aria-labelledby="modal-header"][style*="background-color"],
+#layers [data-testid="modalDialog"][style*="background-color"] {
+    background-color: #000000 !important;
+    border: 1px solid var(--bb-border) !important;
+}
+#layers [role="tooltip"],
+[role="tooltip"] {
+    background-color: var(--bb-ink-deep) !important;
+    border: 1px solid var(--bb-border) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+#layers [role="tooltip"] *,
+[role="tooltip"] * {
+    color: #ffffff !important;
+}
+/* nested frames inside overlays: only the outer box carries the frame */
+#layers [role="menu"] [role="menu"],
+#layers [data-testid="Dropdown"] [role="menu"],
+#layers [role="dialog"] [role="menu"],
+#layers [role="dialog"] [role="listbox"] {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Menu items, listbox options, typeahead results: wash + marker
+   ========================================================================== */
+[role="menuitem"],
+[role="option"],
+[data-testid="typeaheadResult"],
+[data-testid="UserCell"],
+[data-testid="trend"],
+[data-testid="placementTracking"],
+[data-testid="conversation"],
+#layers [role="menu"] > div[role="button"],
+#layers [data-testid="Dropdown"] > div[role="button"] {
+    transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+[role="menuitem"]:not([aria-disabled="true"]):hover,
+[role="option"]:not([aria-selected="true"]):hover,
+[data-testid="typeaheadResult"]:hover,
+[data-testid="UserCell"]:hover,
+[data-testid="trend"]:hover,
+[data-testid="placementTracking"]:hover,
+[data-testid="conversation"]:hover,
+#layers [role="menu"] > div[role="button"]:hover,
+#layers [data-testid="Dropdown"] > div[role="button"]:hover {
+    background-color: var(--bb-wash-row) !important;
+    color: #ffffff !important;
+    box-shadow: inset 2px 0 0 var(--bb-blue-link) !important;
+}
+[role="menuitem"]:not([aria-disabled="true"]):hover *,
+[role="option"]:not([aria-selected="true"]):hover *,
+[data-testid="typeaheadResult"]:hover *,
+#layers [role="menu"] > div[role="button"]:hover *,
+#layers [data-testid="Dropdown"] > div[role="button"]:hover * {
+    color: #ffffff !important;
+}
+[role="menuitem"]:not([aria-disabled="true"]):hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+[role="option"]:hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+#layers [role="menu"] > div[role="button"]:hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+[role="option"][aria-selected="true"],
+[role="menuitem"][aria-checked="true"] {
+    background-color: var(--bb-selected) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #ffffff !important;
+}
+[role="option"][aria-selected="true"] * {
+    color: #ffffff !important;
+}
+[role="menuitem"][aria-disabled="true"],
+[role="option"][aria-disabled="true"] {
+    color: var(--bb-disabled) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+[role="menuitem"][aria-disabled="true"] * {
+    color: var(--bb-disabled) !important;
+}
+/* destructive menu entries keep their meaning as white text, never red on black */
+[role="menuitem"]:has([style*="color: rgb(244, 33, 46)"]),
+[role="menuitem"]:has([style*="color: rgba(244, 33, 46"]) {
+    color: #ffffff !important;
+}
+/* hover never flips text on the destructive entries */
+[role="menuitem"]:not([aria-disabled="true"]):hover [style*="color: rgb(244, 33, 46)"] {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Navigation & timeline rows: wash + marker, current page = cobalt tint + white marker
+   ========================================================================== */
+nav[aria-label] a[role="link"] > div {
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+nav[aria-label] a[role="link"]:hover > div {
+    background-color: var(--bb-wash-row) !important;
+    box-shadow: inset 2px 0 0 var(--bb-blue-link) !important;
+}
+nav[aria-label] a[aria-current="page"] > div {
+    background-color: var(--bb-selected) !important;
+    box-shadow: inset 3px 0 0 #ffffff !important;
+}
+nav[aria-label] a[aria-current="page"] > div * {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+nav[aria-label] a[aria-current="page"] > div svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+/* the "· · ·" and notification count pills sit on the nav row */
+[aria-label="Indicator"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    box-shadow: 0 0 0 1px var(--bb-blue-link) !important;
+}
+[aria-label="Indicator"] * {
+    color: #000000 !important;
+}
+/* icon action buttons (reply, repost, like, share, more) */
+[data-testid="tweet"] div[aria-label][role="button"]:hover,
+[role="group"] [role="button"]:hover,
+[role="toolbar"] [role="button"]:hover,
+[data-testid="HoverCard"] [role="button"]:hover {
+    background-color: var(--bb-wash) !important;
+}
+[data-testid="tweet"] div[aria-label][role="button"]:hover svg,
+[role="group"] [role="button"]:hover svg {
+    color: var(--bb-blue-link) !important;
+    fill: var(--bb-blue-link);
+}
+/* tweets themselves are not rows: no hover wash */
+
+/* ==========================================================================
+   Buttons: primary = cobalt, secondary = ink, danger = black/white frame, disabled
+   ========================================================================== */
+button,
+[role="button"],
+a[role="link"][href] {
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+/* brand-filled (X blue) buttons: Post, Send, Subscribe, active pills */
+button[style*="background-color: rgb(29, 155, 240)"],
+[role="button"][style*="background-color: rgb(29, 155, 240)"],
+a[role="link"][style*="background-color: rgb(29, 155, 240)"],
+[data-testid="SideNav_NewTweet_Button"],
+[data-testid="tweetButtonInline"],
+[data-testid="tweetButton"] {
+    background-color: var(--bb-cobalt) !important;
+    border-color: var(--bb-cobalt) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+button[style*="background-color: rgb(29, 155, 240)"] *,
+[role="button"][style*="background-color: rgb(29, 155, 240)"] *,
+[data-testid="SideNav_NewTweet_Button"] *,
+[data-testid="tweetButtonInline"] *,
+[data-testid="tweetButton"] * {
+    color: #ffffff !important;
+}
+/* the Post link carries the fill; X's inner label wrapper must not paint its own */
+[data-testid="SideNav_NewTweet_Button"] > div,
+[data-testid="SideNav_NewTweet_Button"] span {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+button[style*="background-color: rgb(29, 155, 240)"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+[role="button"][style*="background-color: rgb(29, 155, 240)"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+button[style*="background-color: rgb(29, 155, 240)"]:hover,
+[role="button"][style*="background-color: rgb(29, 155, 240)"]:hover,
+[data-testid="SideNav_NewTweet_Button"]:hover,
+[data-testid="tweetButtonInline"]:hover,
+[data-testid="tweetButton"]:hover {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: var(--bb-blue-pale) !important;
+}
+button[aria-disabled="true"][style*="background-color: rgb(29, 155, 240)"],
+[role="button"][aria-disabled="true"][style*="background-color: rgb(29, 155, 240)"],
+[data-testid="tweetButton"][aria-disabled="true"],
+[data-testid="tweetButtonInline"][aria-disabled="true"] {
+    background-color: var(--bb-ink-2) !important;
+    border-color: var(--bb-ink-2) !important;
+    color: #9ec5ff !important;
+}
+button[aria-disabled="true"][style*="background-color: rgb(29, 155, 240)"] *,
+[role="button"][aria-disabled="true"][style*="background-color: rgb(29, 155, 240)"] *,
+[data-testid="tweetButton"][aria-disabled="true"] *,
+[data-testid="tweetButtonInline"][aria-disabled="true"] * {
+    color: #9ec5ff !important;
+    opacity: 0.8;
+}
+/* white CTAs (Follow, Save, Get premium) become cobalt */
+button[style*="background-color: rgb(239, 243, 244)"],
+button[style*="background-color: rgb(207, 217, 222)"],
+button[style*="background-color: rgb(255, 255, 255)"],
+[role="button"][style*="background-color: rgb(239, 243, 244)"],
+[role="button"][style*="background-color: rgb(207, 217, 222)"],
+a[role="link"][style*="background-color: rgb(239, 243, 244)"],
+a[role="link"][style*="background-color: rgb(255, 255, 255)"],
+[data-testid$="-follow"] {
+    background-color: var(--bb-cobalt) !important;
+    border-color: var(--bb-cobalt) !important;
+    color: #ffffff !important;
+}
+button[style*="background-color: rgb(239, 243, 244)"] *,
+button[style*="background-color: rgb(207, 217, 222)"] *,
+button[style*="background-color: rgb(255, 255, 255)"] *,
+[role="button"][style*="background-color: rgb(239, 243, 244)"] *,
+[role="button"][style*="background-color: rgb(255, 255, 255)"] *,
+a[role="link"][style*="background-color: rgb(239, 243, 244)"] *,
+a[role="link"][style*="background-color: rgb(255, 255, 255)"] *,
+[data-testid$="-follow"] * {
+    color: #ffffff !important;
+}
+button[style*="background-color: rgb(239, 243, 244)"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+[role="button"][style*="background-color: rgb(239, 243, 244)"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+button[style*="background-color: rgb(239, 243, 244)"]:hover,
+[role="button"][style*="background-color: rgb(239, 243, 244)"]:hover,
+[data-testid$="-follow"]:hover {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: var(--bb-blue-pale) !important;
+}
+button[style*="background-color: rgb(239, 243, 244)"]:hover *,
+[role="button"][style*="background-color: rgb(239, 243, 244)"]:hover *,
+[data-testid$="-follow"]:hover * {
+    color: #ffffff !important;
+}
+/* "Following" / unfollow outline buttons: ink fill, white text (no white inversion) */
+[data-testid$="-unfollow"] {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: #ffffff !important;
+}
+[data-testid$="-unfollow"] * {
+    color: #ffffff !important;
+}
+[data-testid$="-unfollow"]:hover {
+    background-color: var(--bb-ink-2) !important;
+    border-color: #ffffff !important;
+}
+[data-testid$="-unfollow"]:hover * {
+    color: #ffffff !important;
+}
+/* black / dark buttons (LightsOut secondary): ink fill, grey border */
+button[style*="background-color: rgb(15, 20, 25)"],
+[role="button"][style*="background-color: rgb(15, 20, 25)"],
+button[style*="background-color: rgb(0, 0, 0)"][style*="border"],
+[role="button"][style*="background-color: rgb(0, 0, 0)"][style*="border"] {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: #ffffff !important;
+}
+button[style*="background-color: rgb(15, 20, 25)"]:hover,
+[role="button"][style*="background-color: rgb(15, 20, 25)"]:hover {
+    background-color: var(--bb-ink-2) !important;
+    border-color: #ffffff !important;
+}
+/* danger buttons: black fill, white frame and text (X's red becomes white) */
+button[style*="background-color: rgb(244, 33, 46)"],
+[role="button"][style*="background-color: rgb(244, 33, 46)"],
+button[style*="background-color: rgb(201, 54, 70)"],
+[role="button"][style*="background-color: rgb(201, 54, 70)"],
+button[style*="background-color: rgba(244, 33, 46"],
+[role="button"][style*="background-color: rgba(244, 33, 46"] {
+    background-color: #000000 !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+button[style*="background-color: rgb(244, 33, 46)"] *,
+[role="button"][style*="background-color: rgb(244, 33, 46)"] * {
+    color: #ffffff !important;
+}
+button[style*="background-color: rgb(244, 33, 46)"]:hover,
+[role="button"][style*="background-color: rgb(244, 33, 46)"]:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+button[style*="background-color: rgb(244, 33, 46)"]:hover *,
+[role="button"][style*="background-color: rgb(244, 33, 46)"]:hover * {
+    color: #000000 !important;
+}
+/* outline buttons (transparent + grey border): wash on hover */
+button[style*="background-color: rgba(0, 0, 0, 0)"][style*="border"],
+[role="button"][style*="background-color: rgba(0, 0, 0, 0)"][style*="border"] {
+    background-color: transparent !important;
+    border-color: var(--bb-border) !important;
+    color: #d2d5e0 !important;
+}
+button[style*="background-color: rgba(0, 0, 0, 0)"][style*="border"]:hover,
+[role="button"][style*="background-color: rgba(0, 0, 0, 0)"][style*="border"]:hover {
+    background-color: var(--bb-wash) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+/* disabled anything: panel fill, dashed frame, dim text */
+button[aria-disabled="true"]:not([style*="background-color: rgb(29, 155, 240)"]),
+[role="button"][aria-disabled="true"]:not([style*="background-color: rgb(29, 155, 240)"]),
+button:disabled,
+[aria-disabled="true"][data-testid$="-follow"],
+[aria-disabled="true"][data-testid$="-unfollow"] {
+    background-color: var(--bb-panel) !important;
+    border: 1px dashed var(--bb-border-dim) !important;
+    color: var(--bb-disabled) !important;
+    opacity: 1 !important;
+}
+button[aria-disabled="true"] *,
+[role="button"][aria-disabled="true"] * {
+    color: var(--bb-disabled) !important;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   Floating buttons (Grok, DM drawer): black square with a grey frame, no glow.
+   Their popups are painted by the overlay rules above; nothing else gets a frame.
+   ========================================================================== */
+button[data-testid="GrokButton"],
+button[data-testid="DMDrawerButton"],
+div[style*="position: fixed"] > button[role="button"] {
+    background-color: #000000 !important;
+    border: 1px solid var(--bb-border) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+button[data-testid="GrokButton"] svg,
+button[data-testid="DMDrawerButton"] svg {
+    color: #ffffff !important;
+}
+button[data-testid="GrokButton"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+button[data-testid="DMDrawerButton"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+div[style*="position: fixed"] > button[role="button"] svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+button[data-testid="GrokButton"]:hover,
+button[data-testid="DMDrawerButton"]:hover,
+div[style*="position: fixed"] > button[role="button"]:hover {
+    background-color: var(--bb-raised) !important;
+    border-color: #ffffff !important;
+}
+/* unread badges (DM floating button, Notifications nav): white pill, black digits */
+button[data-testid="DMDrawerButton"] [role="status"],
+button[data-testid="DMDrawerButton"] [role="status"] *,
+nav[aria-label="Primary"] a[aria-label="Notifications"] span:nth-of-type(2) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    box-shadow: 0 0 0 1px var(--bb-blue-link) !important;
+}
+nav[aria-label="Primary"] a[aria-label="Notifications"] span:nth-of-type(2) {
+    padding: 0 5px;
+    margin-left: 6px;
+    line-height: 16px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Accents: X's blue / pink / green / gold / red mapped onto the palette
+   ========================================================================== */
+[style*="color: rgb(29, 155, 240)"],
+a[href^="/hashtag"],
+a[href^="/search?q"],
+[style*="color: rgba(29, 155, 240"] {
+    color: var(--bb-blue-link) !important;
+}
+[fill="#1d9bf0" i],
+[fill="#1d9bf0" i] path,
+[fill="rgb(29, 155, 240)"],
+#icon-verified-premium-color path {
+    fill: var(--bb-blue-sky) !important;
+}
+[stroke="#1d9bf0" i],
+[style*="stroke: rgb(29, 155, 240)"] {
+    stroke: var(--bb-blue-sky) !important;
+}
+/* reposts / "green" states -> sky */
+[data-testid="unretweet"],
+[data-testid="unretweet"] svg,
+.r-o6sn0f,
+[style*="color: rgb(0, 186, 124)"] {
+    color: var(--bb-blue-sky) !important;
+}
+[style*="fill: rgb(0, 186, 124)"],
+[fill="#00ba74" i] {
+    fill: var(--bb-blue-sky) !important;
+}
+/* likes / "pink" states -> violet */
+[data-testid="unlike"],
+[data-testid="unlike"] svg,
+.r-vkub15,
+.r-9l7dzd,
+[style*="color: rgb(249, 24, 128)"] {
+    color: var(--bb-violet-bright) !important;
+}
+[fill="rgb(249, 22, 127)"],
+[fill="rgb(222, 45, 108)"],
+[fill="#f91880" i],
+[style*="color: rgb(249, 24, 128)"] [viewBox="0 0 24 24"] path,
+[data-testid="unlike"] path {
+    fill: var(--bb-violet-bright) !important;
+}
+/* bookmarks: X blue -> clear blue */
+[data-testid="removeBookmark"],
+[data-testid="removeBookmark"] svg,
+[style*="color: rgb(29, 155, 240)"][data-testid] svg {
+    color: var(--bb-blue-link) !important;
+}
+/* gold / premium */
+[fill="#cd9000" i],
+[fill="rgb(205, 144, 0)"],
+#icon-verified-premium-color path[fill="rgb(205, 144, 0)"] {
+    fill: var(--bb-blue-ice) !important;
+}
+/* red text (errors, destructive links) -> white, never dark red on black */
+[style*="color: rgb(244, 33, 46)"],
+[style*="color: rgb(249, 24, 128)"][data-testid$="-unfollow"],
+[style*="color: rgba(244, 33, 46"] {
+    color: #ffffff !important;
+}
+/* counts / muted */
+[style*="color: rgb(113, 118, 123)"],
+[style*="color: rgb(139, 152, 165)"] {
+    color: #9499ad !important;
+}
+/* verified / creator tabs "blue pill" surfaces */
+[style*="background-color: rgba(29, 155, 240"] {
+    background-color: rgba(35, 72, 204, 0.36) !important;
+}
+[style*="background-color: rgba(249, 24, 128"] {
+    background-color: rgba(91, 70, 196, 0.36) !important;
+}
+[style*="background-color: rgba(0, 186, 124"] {
+    background-color: rgba(100, 200, 255, 0.16) !important;
+}
+[style*="background-color: rgba(244, 33, 46"] {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ==========================================================================
+   Inputs, search box, composer
+   ========================================================================== */
+[data-testid="SearchBox_Search_Input"],
+[data-testid="DMDrawerSearchInput"],
+input[aria-label][role="combobox"],
+input[role="searchbox"],
+input[enterkeyhint="search"] {
+    background-color: transparent !important;
+    color: #d2d5e0 !important;
+    caret-color: var(--bb-blue-sky) !important;
+}
+form[role="search"] > div:first-child,
+[data-testid="SearchBox_Search_Input"] ~ div {
+    background-color: var(--bb-panel) !important;
+    border-color: var(--bb-border-dim) !important;
+}
+form[role="search"]:focus-within > div:first-child {
+    border-color: var(--bb-blue-sky) !important;
+    box-shadow: 0 0 0 1px var(--bb-blue-sky) !important;
+}
+[data-testid="SearchBox_Search_Input"]::placeholder,
+[data-testid="DMDrawerSearchInput"]::placeholder {
+    color: #7a8096 !important;
+}
+.public-DraftEditor-content,
+[data-testid="tweetTextarea_0"],
+[data-testid="postTextarea_0"],
+[data-testid="grokComposerTextInput"],
+[data-testid="dmComposerTextInput"],
+[contenteditable="true"][role="textbox"],
+textarea[aria-label][role="textbox"] {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    caret-color: var(--bb-blue-sky) !important;
+}
+.public-DraftEditor-content [data-text="true"] {
+    color: #ffffff;
+}
+[data-testid="tweetTextarea_0"] > div > div > div:empty::before,
+.public-DraftEditorPlaceholder_root {
+    color: #7a8096 !important;
+}
+/* "Everyone can reply" pill, thread controls: ink fill, light text */
+[data-testid="tweetTextarea_0"] ~ div [role="button"],
+[data-testid="app-text-entry-container"] [role="button"][aria-label*="reply"],
+[aria-label][role="button"][style*="background-color: rgb(29, 155, 240)"] {
+    background-color: var(--bb-ink) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-blue-ice) !important;
+}
+/* radio groups, switches, checkboxes */
+[role="radio"][aria-checked="true"],
+[aria-checked="true"][role="radio"] {
+    box-shadow: inset 0 0 0 2px var(--bb-white), 0 0 0 2px var(--bb-blue-sky) !important;
+}
+[role="switch"] [role="checkbox"],
+[role="checkbox"] {
+    border-color: var(--bb-border) !important;
+}
+[aria-checked="true"][role="checkbox"],
+[role="checkbox"][aria-checked="true"] {
+    background-color: var(--bb-cobalt-2) !important;
+    border-color: var(--bb-white) !important;
+}
+[aria-checked="true"][role="checkbox"] svg,
+[role="checkbox"][aria-checked="true"] svg {
+    color: #ffffff !important;
+}
+[role="radiogroup"] [role="radio"] {
+    box-shadow: inset 0 0 0 1px var(--bb-border) !important;
+}
+
+/* ==========================================================================
+   DMs, Grok, media, progress
+   ========================================================================== */
+[data-testid="DMDrawer"],
+[data-testid="GrokDrawer"] {
+    background-color: #000000 !important;
+    border-left: 1px solid var(--bb-border) !important;
+    box-shadow: none !important;
+}
+[data-testid="DMDrawer"] [data-testid="conversation"] {
+    border-color: var(--bb-border-light) !important;
+}
+/* incoming DM bubbles: X's rgb(47,51,54) -> raised panel; outgoing blue -> cobalt */
+[data-testid="DMDrawer"] [style*="background-color: rgb(47, 51, 54)"],
+[data-testid="DMDrawer"] [style*="background-color: rgb(32, 35, 39)"] {
+    background-color: var(--bb-raised) !important;
+}
+[role="progressbar"] [style*="background-color: rgb(29, 155, 240)"] {
+    background-color: var(--bb-cobalt-2) !important;
+}
+[role="slider"] [style*="background-color: rgb(29, 155, 240)"] {
+    background-color: var(--bb-blue-sky) !important;
+}
+/* Grok suggestion cards: black, hairline frame; violet for Grok identity accents */
+[data-testid="GrokDrawer"] [role="dialog"],
+#layers [aria-label="Ask Grok"],
+#layers [aria-label="New message"],
+#layers [data-testid^="messagespopover"] [role="dialog"],
+#layers [role="dialog"][style*="background-color: rgb(0, 0, 0)"] {
+    background-color: #000000 !important;
+    border: 1px solid var(--bb-border-dim) !important;
+    box-shadow: none !important;
+}
+[data-testid="GrokDrawer"] [style*="color: rgb(29, 155, 240)"],
+[data-testid="GrokDrawer"] [style*="color: rgb(120, 86, 255)"],
+button[data-testid="GrokButton"] [style*="color: rgb(29, 155, 240)"] {
+    color: var(--bb-violet-bright) !important;
+}
+/* community notes, quoted posts, cards: hairline frames only */
+[data-testid="birdwatch-pivot"],
+[role="link"][style*="border-color: rgb(47, 51, 54)"],
+[role="link"][style*="border-color: rgb(83, 100, 113)"],
+article[data-testid="tweet"] [data-testid="card.wrapper"] {
+    border-color: var(--bb-border-dim) !important;
+    background-color: var(--bb-panel) !important;
+}
+[data-testid="birdwatch-pivot"] [role="link"] {
+    color: var(--bb-blue-link) !important;
+}
+/* "Show more" replies / thread lines */
+[role="button"][data-testid="tweet"] + div [role="button"],
+[data-testid="tweet"] [role="button"][aria-label*="Show"] {
+    color: var(--bb-blue-link) !important;
+}
+[data-testid="tweet"] [style*="background-color: rgb(47, 51, 54)"] {
+    background-color: var(--bb-border) !important;
+}
+/* verified badge pills inside "Get verified" */
+[data-testid="placementTracking"] [role="button"],
+[data-testid="placementTracking"] a[role="link"] {
+    color: #ffffff !important;
+}
+/* links inside tweet text: no underline soup */
+[data-testid="tweetText"] a {
+    color: var(--bb-blue-link) !important;
+}
+[data-testid="tweetText"] a:hover {
+    color: var(--bb-blue-ice) !important;
+}
+[data-testid="tweetText"] [aria-hidden="true"] {
+    color: #7a8096 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+}
