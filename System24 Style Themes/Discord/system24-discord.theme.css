@@ -1,0 +1,1755 @@
+/**
+ * @name system24 (Blackout Blue)
+ * @description TUI-style Discord theme in black, white, grey, cobalt blue, and subtle violet. Based on refact0r's system24. State language shared with the system24 GitHub/Reddit/X/Obsidian themes: hover = wash + clear-blue marker, selected = cobalt tint + white marker, no full inversions, no layout shift on hover.
+ * @author refact0r (customized)
+ * @version 3.1.0
+ * @invite nz87hXyvcy
+ * @website https://github.com/refact0r/system24
+ * @source https://github.com/refact0r/system24/blob/master/theme/system24.theme.css
+ * @authorId 508863359777505290
+ * @authorLink https://www.refact0r.dev
+ */
+
+@import url("https://refact0r.github.io/system24/build/system24.css");
+
+body {
+    /* typography */
+    --font: "DM Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    --code-font: "DM Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    font-weight: 300;
+    letter-spacing: -0.02ch;
+
+    /* spacing & borders */
+    --gap: 12px;
+    --divider-thickness: 3px;
+    --border-thickness: 2px;
+    --border-hover-transition: 0.14s ease;
+
+    /* transitions */
+    --animations: on;
+    --list-item-transition: 0.12s ease;
+    --dms-icon-svg-transition: 0.25s ease;
+
+    /* top bar */
+    --top-bar-height: var(--gap);
+    --top-bar-button-position: titlebar;
+    --top-bar-title-position: off;
+    --subtle-top-bar-title: off;
+
+    /* window controls */
+    --custom-window-controls: off;
+    --window-control-size: 14px;
+
+    /* DMs button */
+    --custom-dms-icon: off;
+    --dms-icon-svg-url: url("");
+    --dms-icon-svg-size: 90%;
+    --dms-icon-color-before: var(--text-4);
+    --dms-icon-color-after: var(--white);
+    --custom-dms-background: off;
+    --dms-background-image-url: url("");
+    --dms-background-image-size: cover;
+    --dms-background-color: var(--cobalt);
+
+    /* background image & blur */
+    --background-image: off;
+    --background-image-url: url("");
+    --transparency-tweaks: off;
+    --remove-bg-layer: off;
+    --panel-blur: off;
+    --blur-amount: 12px;
+    --bg-floating: var(--bg-4);
+
+    /* layout flags */
+    --small-user-panel: on;
+    --unrounding: on;
+    --round-pfp: off;
+    --remove-pfp-decor: off;
+
+    /* extras */
+    --custom-spotify-bar: on;
+    --ascii-titles: on;
+    --ascii-loader: system24;
+
+    /* panel labels */
+    --panel-labels: on;
+    --label-color: var(--text-4);
+    --label-hover-color: #ffffff;
+    --label-font-weight: 500;
+
+    /* scrollbars: on = square TUI bars with arrow caps, off = square bars without caps */
+    --scrollbar-arrows: on;
+
+    /* role colours: mapped = fold every role colour into the blue-violet palette (keeps roles distinguishable),
+       uniform = every coloured name in one flat colour, native = leave Discord's role colours alone */
+    --role-colours: mapped;
+}
+
+/* ==========================================================================
+   Palette & semantic tokens
+   Canvas stays pure black (#000000) with cool-black elevation layers.
+   Light fills (#ffffff, #64c8ff, #c2d6ff, #c8bfff) always pair with #000000.
+   ========================================================================== */
+:root {
+    --colors: on;
+
+    --black: #000000;
+    --panel: #07070a;
+    --elevated: #0e0e14;
+    --raised: #14141c;
+    --white: #ffffff;
+
+    --ink-blue: #0c1a47;
+    --ink-blue-2: #132a6e;
+    --ink-deep: #060b1d;
+    --cobalt: #2348cc;
+    --cobalt-2: #2f56e8;
+    --cobalt-3: #19379e;
+    --blue-sky: #64c8ff;
+    --blue-link: #82b1ff;
+    --blue-ice: #c2d6ff;
+
+    /* blue-violet accent for streaming, boosts, keywords, and secondary states */
+    --violet-deep: #1c1442;
+    --violet: #5b46c4;
+    --violet-bright: #a799ff;
+    --violet-soft: #c8bfff;
+
+    /* text ladder (all >= 4.5:1 on #000000 and #060b1d) */
+    --text-0: #ffffff;
+    --text-on-light: #000000;
+    --text-1: #ffffff;
+    --text-2: #e6e8f0;
+    --text-3: #d2d5e0;
+    --text-4: #9499ad;
+    --text-5: #7a8096;
+    --text-disabled: #686e82;
+
+    /* backgrounds & interactive washes */
+    --bg-1: var(--ink-blue-2);
+    --bg-2: var(--ink-blue);
+    --bg-3: #000000;
+    --bg-4: #000000;
+    --hover: rgb(255 255 255 / 0.10);
+    --active: color-mix(in srgb, var(--cobalt) 36%, transparent);
+    --active-2: color-mix(in srgb, var(--cobalt) 50%, transparent);
+    --message-hover: rgb(255 255 255 / 0.05);
+
+    /* accents & gradients */
+    --accent-1: var(--blue-link);
+    --accent-2: var(--cobalt-2);
+    --accent-3: var(--cobalt);
+    --accent-4: var(--cobalt-2);
+    --accent-5: var(--cobalt-3);
+    --accent-new: #ffffff;
+    --mention: linear-gradient(to right, color-mix(in srgb, var(--cobalt) 36%, transparent) 40%, transparent);
+    --mention-hover: linear-gradient(to right, color-mix(in srgb, var(--cobalt) 50%, transparent) 40%, transparent);
+    --reply: linear-gradient(to right, rgb(255 255 255 / 0.10) 40%, transparent);
+    --reply-hover: linear-gradient(to right, rgb(255 255 255 / 0.16) 40%, transparent);
+
+    /* presence indicators */
+    --online: var(--blue-sky);
+    --idle: var(--blue-ice);
+    --dnd: #ffffff;
+    --streaming: var(--violet-bright);
+    --offline: var(--text-disabled);
+
+    /* borders */
+    --border-light: #26262e;
+    --border: #5e6275;
+    --border-active: #8b8fa3;
+    --border-hover: #8b8fa3;
+    --button-border: rgb(255 255 255 / 0.24);
+
+    /* remap system24 color ladders */
+    --red-1: #ffffff;
+    --red-2: #e6e8f0;
+    --red-3: #3b4b8c;
+    --red-4: #2348cc;
+    --red-5: #132a6e;
+
+    --green-1: #c2d6ff;
+    --green-2: #64c8ff;
+    --green-3: #2f56e8;
+    --green-4: #2348cc;
+    --green-5: #132a6e;
+
+    --blue-1: #c2d6ff;
+    --blue-2: #82b1ff;
+    --blue-3: #2348cc;
+    --blue-4: #132a6e;
+    --blue-5: #0c1a47;
+
+    --yellow-1: #e6eeff;
+    --yellow-2: #c2d6ff;
+    --yellow-3: #5b82ff;
+    --yellow-4: #2f56e8;
+    --yellow-5: #132a6e;
+
+    --purple-1: var(--violet-soft);
+    --purple-2: var(--violet-bright);
+    --purple-3: var(--violet);
+    --purple-4: #372882;
+    --purple-5: var(--violet-deep);
+}
+
+/* ==========================================================================
+   Discord token overrides
+   Applied to both theme classes so switching Discord appearance won't flash white.
+   ========================================================================== */
+body,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+    color-scheme: dark;
+    accent-color: var(--cobalt-2);
+
+    --white: #ffffff;
+    --white-500: #ffffff;
+
+    --app-frame-background: #000000;
+    --app-frame-border: var(--border);
+    --background-accent: var(--ink-blue);
+    --background-base-low: #000000;
+    --background-base-lower: #000000;
+    --background-base-lowest: #000000;
+    --background-code: var(--ink-deep);
+    --background-floating: #000000;
+    --background-mobile-primary: #000000;
+    --background-mobile-secondary: var(--panel);
+    --background-primary: #000000;
+    --background-secondary: #000000;
+    --background-secondary-alt: var(--panel);
+    --background-tertiary: #000000;
+    --background-surface-high: var(--panel);
+    --background-surface-higher: var(--elevated);
+    --background-surface-highest: var(--raised);
+    --channeltextarea-background: #000000;
+    --modal-background: #000000;
+    --modal-footer-background: var(--panel);
+
+    --background-modifier-hover: rgb(255 255 255 / 0.08);
+    --background-modifier-active: color-mix(in srgb, var(--cobalt) 32%, transparent);
+    --background-modifier-selected: color-mix(in srgb, var(--cobalt) 38%, transparent);
+    --background-modifier-accent: var(--border-light);
+    --background-modifier-success: rgb(100 200 255 / 0.16);
+
+    --text-normal: var(--text-3);
+    --text-primary: var(--text-2);
+    --text-secondary: var(--text-3);
+    --text-tertiary: var(--text-4);
+    --text-muted: var(--text-4);
+    --text-link: var(--blue-link);
+    --text-positive: var(--blue-sky);
+    --text-warning: var(--blue-ice);
+    --text-danger: #ffffff;
+    --text-brand: var(--blue-link);
+    --header-primary: #ffffff;
+    --header-secondary: var(--text-4);
+    --channels-default: var(--text-4);
+    --channel-icon: var(--text-4);
+    --input-background-active: var(--panel);
+    --menu-background: #000000;
+    --home-background: #000000;
+    --activity-card-background: var(--panel);
+
+    /* feedback banners */
+    --background-code-addition: rgb(100 200 255 / 0.16);
+    --background-code-deletion: rgb(255 255 255 / 0.12);
+    --background-feedback-critical: rgb(255 255 255 / 0.12);
+    --background-feedback-info: rgb(35 72 204 / 0.25);
+    --background-feedback-positive: rgb(100 200 255 / 0.18);
+    --background-feedback-warning: rgb(194 214 255 / 0.16);
+    --text-feedback-critical: #ffffff;
+    --text-feedback-info: var(--blue-link);
+    --text-feedback-positive: var(--blue-sky);
+    --text-feedback-warning: var(--blue-ice);
+    --icon-feedback-critical: #ffffff;
+    --icon-feedback-info: var(--blue-link);
+    --icon-feedback-positive: var(--blue-sky);
+    --icon-feedback-warning: var(--blue-ice);
+
+    /* badges */
+    --badge-background-default: var(--cobalt);
+    --badge-text-default: #ffffff;
+    --badge-expressive-background-default: #ffffff;
+    --badge-expressive-text-default: #000000;
+    --badge-notification-background: #ffffff;
+
+    /* legacy button tokens */
+    --brand-experiment: var(--cobalt);
+    --brand-experiment-500: var(--cobalt);
+    --brand-experiment-560: var(--cobalt-2);
+    --brand-experiment-600: var(--cobalt-3);
+    --button-positive-background: var(--cobalt);
+    --button-positive-background-hover: var(--cobalt-2);
+    --button-positive-background-active: var(--cobalt-3);
+    --button-positive-background-disabled: var(--elevated);
+    --button-danger-background: #000000;
+    --button-danger-background-hover: #ffffff;
+    --button-danger-background-active: var(--blue-ice);
+    --button-danger-background-disabled: var(--elevated);
+    --button-danger-text: #ffffff;
+    --button-secondary-background: var(--ink-blue);
+    --button-secondary-background-hover: var(--ink-blue-2);
+    --button-secondary-background-active: var(--cobalt);
+    --button-secondary-background-disabled: var(--panel);
+    --button-outline-brand-background: transparent;
+    --button-outline-brand-background-hover: var(--cobalt);
+    --button-outline-brand-border: var(--border);
+    --button-outline-brand-border-hover: #ffffff;
+    --button-outline-brand-border-active: #ffffff;
+    --button-outline-brand-text: #ffffff;
+    --button-outline-danger-border: #ffffff;
+    --button-outline-danger-text: #ffffff;
+    --button-outline-danger-background-hover: #ffffff;
+    --button-outline-danger-text-hover: #000000;
+    --button-outline-primary-border: var(--border);
+    --button-outline-primary-text: #ffffff;
+    --button-outline-positive-border: var(--blue-sky);
+    --button-outline-positive-text: var(--blue-sky);
+    --button-outline-positive-background-hover: var(--cobalt);
+    --button-outline-positive-text-hover: #ffffff;
+
+    /* modern control tokens */
+    --control-primary-background-default: var(--cobalt);
+    --control-primary-background-hover: var(--cobalt-2);
+    --control-primary-background-active: #ffffff;
+    --control-primary-border-default: #648cff;
+    --control-primary-border-hover: #ffffff;
+    --control-primary-border-active: #ffffff;
+    --control-primary-text-default: #ffffff;
+    --control-primary-text-hover: #ffffff;
+    --control-primary-text-active: #000000;
+    --control-primary-icon-default: #ffffff;
+    --control-primary-icon-hover: #ffffff;
+    --control-primary-icon-active: #000000;
+
+    --control-secondary-background-default: var(--ink-blue);
+    --control-secondary-background-hover: var(--ink-blue-2);
+    --control-secondary-background-active: var(--cobalt);
+    --control-secondary-border-default: var(--border);
+    --control-secondary-border-hover: #ffffff;
+    --control-secondary-border-active: #ffffff;
+    --control-secondary-text-default: var(--text-2);
+    --control-secondary-text-hover: #ffffff;
+    --control-secondary-text-active: #ffffff;
+    --control-secondary-icon-default: var(--text-2);
+    --control-secondary-icon-hover: #ffffff;
+    --control-secondary-icon-active: #ffffff;
+
+    --control-critical-primary-background-default: #ffffff;
+    --control-critical-primary-background-hover: var(--blue-ice);
+    --control-critical-primary-background-active: var(--blue-link);
+    --control-critical-primary-border-default: #ffffff;
+    --control-critical-primary-border-hover: #ffffff;
+    --control-critical-primary-border-active: #ffffff;
+    --control-critical-primary-text-default: #000000;
+    --control-critical-primary-text-hover: #000000;
+    --control-critical-primary-text-active: #000000;
+    --control-critical-primary-icon-default: #000000;
+    --control-critical-primary-icon-hover: #000000;
+    --control-critical-primary-icon-active: #000000;
+
+    --control-critical-secondary-background-default: #000000;
+    --control-critical-secondary-background-hover: #ffffff;
+    --control-critical-secondary-background-active: var(--blue-ice);
+    --control-critical-secondary-border-default: #ffffff;
+    --control-critical-secondary-border-hover: #ffffff;
+    --control-critical-secondary-border-active: #ffffff;
+    --control-critical-secondary-text-default: #ffffff;
+    --control-critical-secondary-text-hover: #000000;
+    --control-critical-secondary-text-active: #000000;
+    --control-critical-secondary-icon-default: #ffffff;
+    --control-critical-secondary-icon-hover: #000000;
+    --control-critical-secondary-icon-active: #000000;
+
+    --control-expressive-background-default: #ffffff;
+    --control-expressive-background-hover: var(--blue-ice);
+    --control-expressive-background-active: var(--blue-link);
+    --control-expressive-text-default: #000000;
+    --control-expressive-text-hover: #000000;
+    --control-expressive-text-active: #000000;
+    --control-expressive-icon-default: #000000;
+    --control-expressive-icon-hover: #000000;
+    --control-expressive-icon-active: #000000;
+
+    /* redesign buttons */
+    --redesign-button-active-background: var(--cobalt);
+    --redesign-button-active-pressed-background: var(--cobalt-2);
+    --redesign-button-active-text: #ffffff;
+    --redesign-button-danger-background: #ffffff;
+    --redesign-button-destructive-background: #ffffff;
+    --redesign-button-destructive-pressed-background: var(--blue-ice);
+    --redesign-button-destructive-text: #000000;
+    --redesign-button-positive-background: var(--cobalt);
+    --redesign-button-primary-background: var(--cobalt);
+    --redesign-button-primary-pressed-background: var(--cobalt-2);
+    --redesign-button-primary-text: #ffffff;
+    --redesign-button-primary-alt-border: var(--border);
+    --redesign-button-primary-overlay-background: #ffffff;
+    --redesign-button-primary-overlay-pressed-background: var(--blue-ice);
+    --redesign-button-primary-overlay-text: #000000;
+    --redesign-button-secondary-background: var(--ink-blue);
+    --redesign-button-secondary-border: var(--border);
+    --redesign-button-secondary-pressed-background: var(--ink-blue-2);
+    --redesign-button-secondary-pressed-border: #ffffff;
+    --redesign-button-secondary-text: var(--text-2);
+    --redesign-button-secondary-overlay-background: rgb(0 0 0 / 0.78);
+    --redesign-button-secondary-overlay-pressed-background: rgb(0 0 0 / 0.92);
+    --redesign-button-secondary-overlay-text: #ffffff;
+    --redesign-button-selected-background: #ffffff;
+    --redesign-button-selected-pressed-background: var(--blue-ice);
+    --redesign-button-selected-text: #000000;
+    --redesign-button-tertiary-background: var(--elevated);
+    --redesign-button-tertiary-pressed-background: var(--ink-blue);
+    --redesign-button-tertiary-text: var(--text-2);
+    --redesign-button-tertiary-pressed-text: #ffffff;
+    --redesign-button-premium-primary-pink-for-gradient: var(--violet);
+    --redesign-button-premium-primary-purple-for-gradient: var(--cobalt);
+    --redesign-button-premium-primary-purple-for-gradient-2: var(--violet-bright);
+    --redesign-button-premium-primary-pressed-background: var(--violet-deep);
+
+    /* cards, embeds, chat & overlays */
+    --card-background-default: var(--panel);
+    --card-primary-bg: var(--panel);
+    --card-primary-pressed-bg: var(--ink-blue);
+    --card-secondary-bg: var(--ink-deep);
+    --card-secondary-pressed-bg: var(--ink-blue);
+    --chat-background: #000000;
+    --chat-background-default: #000000;
+    --chat-border: var(--border-light);
+    --context-menu-backdrop-background: rgb(0 0 0 / 0.85);
+    --embed-background: var(--ink-deep);
+    --embed-background-alternate: #0a1026;
+    --experimental-avatar-embed-bg: var(--ink-deep);
+    --overlay-backdrop-lightbox: rgb(0 0 0 / 0.9);
+    --panel-bg: #000000;
+    --thread-channel-spine: var(--border);
+    --spine-default: var(--border);
+
+    /* chips */
+    --chip-blurple-dark-background: var(--ink-blue);
+    --chip-blurple-dark-text: var(--blue-ice);
+    --chip-blurple-medium-background: var(--cobalt);
+    --chip-blurple-medium-text: #ffffff;
+    --chip-blurple-light-background: var(--blue-ice);
+    --chip-blurple-light-text: #000000;
+
+    --chip-gray-dark-background: var(--raised);
+    --chip-gray-dark-text: var(--text-2);
+    --chip-gray-medium-background: #2e303b;
+    --chip-gray-medium-text: #ffffff;
+    --chip-gray-light-background: #ffffff;
+    --chip-gray-light-text: #000000;
+
+    --chip-green-dark-background: var(--ink-blue);
+    --chip-green-dark-text: var(--blue-sky);
+    --chip-green-medium-background: var(--cobalt);
+    --chip-green-medium-text: #ffffff;
+    --chip-green-light-background: var(--blue-sky);
+    --chip-green-light-text: #000000;
+
+    --chip-blue-dark-background: var(--ink-blue);
+    --chip-blue-dark-text: var(--blue-link);
+    --chip-blue-medium-background: var(--cobalt);
+    --chip-blue-medium-text: #ffffff;
+    --chip-blue-light-background: var(--blue-ice);
+    --chip-blue-light-text: #000000;
+
+    --chip-orange-dark-background: var(--ink-blue);
+    --chip-orange-dark-text: var(--blue-ice);
+    --chip-orange-medium-background: var(--cobalt-2);
+    --chip-orange-medium-text: #ffffff;
+    --chip-orange-light-background: #ffffff;
+    --chip-orange-light-text: #000000;
+
+    --chip-pink-dark-background: var(--violet-deep);
+    --chip-pink-dark-text: var(--violet-soft);
+    --chip-pink-medium-background: var(--violet);
+    --chip-pink-medium-text: #ffffff;
+    --chip-pink-light-background: var(--violet-soft);
+    --chip-pink-light-text: #000000;
+
+    --chip-purple-dark-background: var(--violet-deep);
+    --chip-purple-dark-text: var(--violet-bright);
+    --chip-purple-medium-background: var(--violet);
+    --chip-purple-medium-text: #ffffff;
+    --chip-purple-light-background: var(--violet-soft);
+    --chip-purple-light-text: #000000;
+
+    --chip-red-dark-background: var(--raised);
+    --chip-red-dark-text: #ffffff;
+    --chip-red-medium-background: #ffffff;
+    --chip-red-medium-text: #000000;
+    --chip-red-light-background: #ffffff;
+    --chip-red-light-text: #000000;
+
+    --chip-yellow-dark-background: var(--ink-blue);
+    --chip-yellow-dark-text: var(--blue-ice);
+    --chip-yellow-medium-background: var(--blue-ice);
+    --chip-yellow-medium-text: #000000;
+    --chip-yellow-light-background: #ffffff;
+    --chip-yellow-light-text: #000000;
+
+    /* nitro & creator gradients shifted into cobalt / violet */
+    --premium-nitro-pink-text: var(--violet-bright);
+    --background-tile-gradient-pink-start: var(--violet-deep);
+    --background-tile-gradient-pink-end: var(--violet);
+    --expressive-gradient-blue-start: var(--ink-blue);
+    --expressive-gradient-blue-end: var(--cobalt-2);
+    --expressive-gradient-green-start: var(--ink-blue);
+    --expressive-gradient-green-end: var(--blue-sky);
+    --expressive-gradient-nitro-green-start: var(--ink-blue);
+    --expressive-gradient-nitro-green-end: var(--cobalt);
+    --expressive-gradient-nitro-pink-start: var(--violet);
+    --expressive-gradient-nitro-pink-end: var(--blue-link);
+    --expressive-gradient-pink-start: var(--violet-deep);
+    --expressive-gradient-pink-end: var(--violet);
+    --expressive-gradient-purple-start: var(--violet-deep);
+    --expressive-gradient-purple-end: var(--violet);
+    --creator-revenue-icon-gradient-start: var(--cobalt);
+    --creator-revenue-icon-gradient-end: var(--blue-sky);
+    --creator-revenue-info-box-background: var(--ink-deep);
+    --creator-revenue-info-box-border: var(--cobalt);
+    --creator-revenue-locked-channel-icon: var(--violet-bright);
+    --creator-revenue-progress-bar: var(--cobalt-2);
+
+    /* form controls */
+    --control-brand-foreground: var(--blue-link);
+    --control-brand-foreground-new: var(--blue-sky);
+    --checkbox-background-default: #000000;
+    --checkbox-background-hover: var(--ink-blue);
+    --checkbox-background-active: var(--ink-blue-2);
+    --checkbox-background-selected-default: var(--cobalt);
+    --checkbox-background-selected-hover: var(--cobalt-2);
+    --checkbox-border-default: var(--border);
+    --checkbox-border-hover: #ffffff;
+    --checkbox-border-active: #ffffff;
+    --checkbox-border-selected-default: #ffffff;
+    --checkbox-border-selected-hover: #ffffff;
+    --checkbox-icon-active: #ffffff;
+
+    --radio-foreground-default: var(--text-3);
+    --radio-foreground-hover: #ffffff;
+    --radio-foreground-active: #ffffff;
+    --radio-thumb-background-active: #ffffff;
+
+    --switch-background-default: var(--raised);
+    --switch-background-hover: #1e1f2b;
+    --switch-background-active: var(--ink-blue);
+    --switch-background-selected-default: var(--cobalt);
+    --switch-background-selected-hover: var(--cobalt-2);
+    --switch-border-default: var(--border);
+    --switch-border-hover: #ffffff;
+    --switch-border-selected-default: #ffffff;
+    --switch-border-selected-hover: #ffffff;
+    --switch-thumb-background-default: var(--text-3);
+    --switch-thumb-background-selected-default: #ffffff;
+    --switch-thumb-icon-default: #000000;
+    --switch-thumb-icon-active: var(--cobalt);
+
+    --input-background: #000000;
+    --input-background-default: #000000;
+    --input-background-error-default: rgb(255 255 255 / 0.08);
+    --input-border-default: var(--border);
+    --input-border-hover: #ffffff;
+    --input-border-active: var(--blue-sky);
+    --input-border-error-default: #ffffff;
+    --input-border-error-hover: #ffffff;
+    --input-border-readonly: var(--border-light);
+    --input-foreground-placeholder: var(--text-5);
+    --input-placeholder-text-default: var(--text-5);
+    --input-text-default: var(--text-2);
+    --input-text-error-default: #ffffff;
+
+    /* nav & icons */
+    --interactive-normal: var(--text-4);
+    --interactive-hover: #ffffff;
+    --interactive-active: #ffffff;
+    --interactive-muted: var(--text-disabled);
+    --interactive-icon-default: var(--text-4);
+    --interactive-icon-hover: #ffffff;
+    --interactive-icon-active: #ffffff;
+    --interactive-text-default: var(--text-4);
+    --interactive-text-hover: #ffffff;
+    --interactive-text-active: #ffffff;
+    --icon-default: var(--text-4);
+    --icon-strong: #ffffff;
+    --icon-subtle: var(--text-4);
+    --icon-muted: var(--text-5);
+    --icon-invert: #000000;
+    --icon-transparent: transparent;
+    --icon-voice-muted: #ffffff;
+    --logo-primary: #ffffff;
+
+    /* notices, polls, spoilers */
+    --notice-background-critical: #ffffff;
+    --notice-text-critical: #000000;
+    --notice-background-info: var(--cobalt);
+    --notice-text-info: #ffffff;
+    --notice-background-positive: var(--ink-blue-2);
+    --notice-text-positive: #ffffff;
+    --notice-background-warning: var(--blue-ice);
+    --notice-text-warning: #000000;
+
+    --polls-normal-image-background: var(--ink-deep);
+    --polls-victor-fill: rgb(100 200 255 / 0.22);
+    --polls-voted-fill: rgb(35 72 204 / 0.30);
+
+    --spoiler-hidden-background: #101936;
+    --spoiler-hidden-background-hover: #192957;
+    --spoiler-revealed-background: var(--ink-deep);
+
+    --status-danger: #ffffff;
+    --status-online: var(--online);
+    --status-positive: var(--online);
+    --status-positive-background: var(--cobalt);
+    --status-positive-text: #ffffff;
+    --status-speaking: var(--blue-sky);
+    --status-warning: var(--idle);
+    --status-warning-background: var(--blue-ice);
+    --status-warning-text: #000000;
+
+    --message-automod-background-default: rgb(91 70 196 / 0.20);
+    --message-automod-background-hover: rgb(91 70 196 / 0.32);
+
+    --profile-gradient-note-background: var(--panel);
+    --profile-gradient-overlay: rgb(0 0 0 / 0.72);
+    --profile-gradient-overlay-synced-with-user-theme: rgb(0 0 0 / 0.72);
+    --profile-gradient-role-pill-background: var(--ink-deep);
+    --profile-gradient-role-pill-border: var(--border);
+    --profile-gradient-section-box: var(--panel);
+    --user-profile-activity-toolbar-background: var(--panel);
+
+    --scrollbar-auto-scrollbar-color-thumb: var(--cobalt-2);
+    --scrollbar-auto-scrollbar-color-track: var(--panel);
+    --scrollbar-auto-thumb: var(--cobalt-2);
+    --scrollbar-auto-track: var(--panel);
+    --scrollbar-thin-thumb: var(--cobalt);
+    --scrollbar-thin-track: var(--panel);
+    --slider-track-background: #0a1024;
+    --progressbar-indicator-background: var(--blue-sky);
+    --progressbar-track-background: #0a1024;
+
+    --text-invert: #000000;
+    --text-overlay-dark: #000000;
+    --text-overlay-light: #ffffff;
+
+    --brand-260: var(--blue-link);
+    --brand-360: var(--blue-link);
+    --brand-400: var(--cobalt-2);
+    --brand-500: var(--cobalt);
+    --brand-560: var(--cobalt-2);
+    --brand-600: var(--cobalt-3);
+    --blurple-50: var(--cobalt);
+    --red-360: #ffffff;
+    --red-400: #ffffff;
+    --red-430: var(--blue-ice);
+    --red-500: var(--cobalt);
+    --green-300: var(--blue-sky);
+    --green-360: var(--blue-sky);
+    --green-400: var(--blue-link);
+    --green-430: var(--cobalt);
+    --yellow-300: var(--blue-ice);
+    --yellow-360: var(--blue-ice);
+}
+
+/* Remap hard-coded status & boost SVG fills */
+:is(rect, path, circle):is([fill="#45a366" i], [fill="#43a25a" i], [fill="#23a55a" i], [fill="#3ba55c" i]) {
+    fill: var(--online) !important;
+}
+:is(rect, path, circle):is([fill="#da3e44" i], [fill="#d83a41" i], [fill="#f23f43" i], [fill="#ed4245" i]) {
+    fill: var(--dnd) !important;
+}
+:is(rect, path, circle):is([fill="#ffc04e" i], [fill="#ca9654" i], [fill="#f0b232" i], [fill="#faa61a" i]) {
+    fill: var(--idle) !important;
+}
+:is(rect, path, circle):is([fill="#9147ff" i], [fill="#593695" i]) {
+    fill: var(--streaming) !important;
+}
+:is(rect, path, circle):is([fill="#84858d" i], [fill="#80848e" i], [fill="#82838b" i]) {
+    fill: var(--offline) !important;
+}
+:is(svg, path):is([fill="#ff73fa" i], [fill="#f47fff" i], [fill="#eb459e" i]) {
+    fill: var(--violet-bright) !important;
+}
+
+#app-mount .wrapper_XpIUHy,
+#app-mount .container_pfDcF- {
+    --online-2: var(--online);
+    --dnd-2: var(--dnd);
+    --idle-2: var(--idle);
+    --offline-2: var(--offline);
+    --streaming-2: var(--streaming);
+}
+
+/* ==========================================================================
+   Panel labels & composer focus
+   ========================================================================== */
+@container body style(--panel-labels: on) {
+    #app-mount :is([class^="guilds_"], [class*=" guilds_"])::after,
+    #app-mount :is([class^="panels_"], [class*=" panels_"])::after,
+    #app-mount :is([class^="sidebarList_"], [class*=" sidebarList_"])::after,
+    #app-mount :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"])::after,
+    #app-mount :is([class^="messagesWrapper_"], [class*=" messagesWrapper_"])::after,
+    #app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"])::after,
+    #app-mount :is([class^="content_"], [class*=" content_"]) > :is([class^="membersWrap_"], [class*=" membersWrap_"])::after,
+    #app-mount .container_86es0b::after,
+    #app-mount :is([class^="peopleColumn_"], [class*=" peopleColumn_"])::after,
+    #app-mount :is([class^="nowPlayingColumn_"], [class*=" nowPlayingColumn_"])::after,
+    #app-mount .container_zrUwGA > .container_ybUK7Z::after,
+    #app-mount .container_FrbQJp > .container_ybUK7Z::after,
+    #app-mount :is([class^="callContainer_"], [class*=" callContainer_"])::after {
+        top: -7px;
+        left: 10px;
+        padding: 0 5px;
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        color: var(--label-color);
+        background-color: #000000;
+        z-index: 100;
+        pointer-events: none;
+    }
+}
+
+#app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]):focus-within {
+    border-color: var(--border-active) !important;
+}
+#app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]):hover {
+    border-color: #8b8fa3 !important;
+}
+#app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]):focus-within {
+    border-color: #ffffff !important;
+}
+#app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]):focus-within::after {
+    color: var(--text-2) !important;
+}
+/* anchor the typing indicator to the composer so it sits above the input, under the "input" label */
+#app-mount :is([class^="form_"], [class*=" form_"]) {
+    position: relative;
+}
+
+/* Keep the Slate composer placeholder clean; otherwise the skeleton rule below boxes it. */
+#app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]) [class*="placeholder_"],
+#app-mount :is([class^="slateTextArea_"], [class*=" slateTextArea_"]) [class*="placeholder_"],
+#app-mount :is([class^="searchBar_"], [class*=" searchBar_"]) [class*="placeholder_"],
+#app-mount [class*="editor_"] [class*="placeholder_"] {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--text-5) !important;
+}
+
+/* ==========================================================================
+   Selection, badges, mentions & unread bars
+   ========================================================================== */
+#app-mount ::selection,
+#app-mount .highlight {
+    background: var(--cobalt) !important;
+    color: #ffffff !important;
+}
+
+/* Numeric/unread mention badges use white pills; inline @user mentions inside
+   message markup are styled separately below so chat stays readable. */
+#app-mount :is([class^="numberBadge_"], [class*=" numberBadge_"]),
+#app-mount :is([class^="mentionsBar_"], [class*=" mentionsBar_"]),
+#app-mount :is([class^="unreadMentionsBar_"], [class*=" unreadMentionsBar_"]),
+#app-mount :is([class^="iconBadge_"], [class*=" iconBadge_"]),
+#app-mount .numberBadge_lMvXrQ,
+#app-mount .mention_oJAkDB,
+#app-mount .mentionsBar_t1P8Sn,
+#app-mount .iconBadge_ybUK7Z {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-weight: 500;
+}
+#app-mount :is([class^="iconBadge_"], [class*=" iconBadge_"]) svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+#app-mount :is([class^="numberBadge_"], [class*=" numberBadge_"]) svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+#app-mount .iconBadge_ybUK7Z svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #000000 !important;
+}
+#app-mount :is([class^="iconBadge_"], [class*=" iconBadge_"]) svg,
+#app-mount :is([class^="numberBadge_"], [class*=" numberBadge_"]) svg,
+#app-mount .iconBadge_ybUK7Z svg {
+    color: #000000 !important;
+}
+/* Discord paints the count span with var(--white) itself: on the white pill that is white-on-white */
+#app-mount :is([class^="numberBadge_"], [class*=" numberBadge_"]) :is(span, div),
+#app-mount :is([class^="base_"], [class*=" base_"]):is([class*="badge_"], [class*="numberBadge_"]),
+#app-mount :is([class^="base_"], [class*=" base_"]):is([class*="badge_"], [class*="numberBadge_"]) :is(span, div),
+#app-mount :is([class^="iconBadge_"], [class*=" iconBadge_"]) :is(span, div),
+#app-mount :is([class^="mention_"], [class*=" mention_"]):is([class^="numberBadge_"], [class*=" numberBadge_"]) :is(span, div),
+#app-mount :is([class^="unreadMentionsIndicator_"], [class*=" unreadMentionsIndicator_"]) :is([class^="numberBadge_"], [class*=" numberBadge_"]) :is(span, div),
+#app-mount :is([class^="lowerBadge_"], [class*=" lowerBadge_"]) :is([class^="numberBadge_"], [class*=" numberBadge_"]) :is(span, div) {
+    color: #000000 !important;
+}
+/* DM / channel unread counters: white pill, black digits (Discord paints the count with var(--white)) */
+#app-mount :is([class^="unread_"], [class*=" unread_"]):has(> :is([class^="badge_"], [class*=" badge_"])) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+#app-mount :is([class^="unread_"], [class*=" unread_"]) > :is([class^="badge_"], [class*=" badge_"]),
+#app-mount :is([class^="unread_"], [class*=" unread_"]) > :is([class^="badge_"], [class*=" badge_"]) :is(span, div) {
+    color: #000000 !important;
+}
+#app-mount :is([class^="numberBadge_"], [class*=" numberBadge_"]) :is(span, div)[role="button"]:hover,
+#app-mount :is([class^="numberBadge_"], [class*=" numberBadge_"]):hover {
+    background-color: var(--blue-ice) !important;
+    color: #000000 !important;
+}
+
+/* Inline @mentions and #channel links in messages */
+#app-mount :is([class^="markup_"], [class*=" markup_"]) :is([class^="mention"], [class*=" mention"]):not([class*="mentionsBar"]) {
+    background-color: color-mix(in srgb, var(--cobalt) 35%, transparent) !important;
+    color: var(--blue-ice) !important;
+    padding: 0 3px;
+}
+#app-mount :is([class^="markup_"], [class*=" markup_"]) :is([class^="mention"], [class*=" mention"]):not([class*="mentionsBar"]):hover {
+    background-color: var(--cobalt) !important;
+    color: #ffffff !important;
+}
+
+/* Unread messages banner, jump bar & unread divider */
+#app-mount :is([class^="newMessagesBar_"], [class*=" newMessagesBar_"]),
+#app-mount .newMessagesBar_j9Vvzj,
+#app-mount :is([class^="jumpToPresentBar_"], [class*=" jumpToPresentBar_"]) {
+    background-color: var(--cobalt) !important;
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+#app-mount :is([class^="newMessagesBar_"], [class*=" newMessagesBar_"]) *,
+#app-mount :is([class^="jumpToPresentBar_"], [class*=" jumpToPresentBar_"]) * {
+    color: #ffffff !important;
+}
+#app-mount :is([class^="divider_"], [class*=" divider_"]):is([class^="isUnread_"], [class*=" isUnread_"]),
+#app-mount .divider_SY_P2T.isUnread_SY_P2T {
+    border-color: #ffffff !important;
+}
+#app-mount :is([class^="unreadPill_"], [class*=" unreadPill_"]),
+#app-mount .unreadPill_SY_P2T {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-weight: 500;
+}
+#app-mount :is([class^="unreadPill_"], [class*=" unreadPill_"]) * {
+    color: #000000 !important;
+}
+#app-mount :is([class^="unreadPillCapStroke_"], [class*=" unreadPillCapStroke_"]),
+#app-mount .unreadPillCapStroke_SY_P2T {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Visible border for legacy danger buttons so they never blend into #000000 */
+#app-mount :is([class^="lookFilled_"], [class*=" lookFilled_"]):is([class^="colorRed_"], [class*=" colorRed_"]) {
+    background-color: #000000 !important;
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+#app-mount :is([class^="lookFilled_"], [class*=" lookFilled_"]):is([class^="colorRed_"], [class*=" colorRed_"]):hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* ==========================================================================
+   Channels, DMs, members, voice rows & settings nav
+   Paint-only transitions avoid layout jitter on hover.
+   ========================================================================== */
+#app-mount .wrapper_TNyK-N .link_TNyK-N,
+#app-mount [data-list-item-id*="channels"],
+#app-mount :is([class^="interactive_"], [class*=" interactive_"]),
+#app-mount :is([class^="member_"], [class*=" member_"]),
+#app-mount :is([class^="voiceUser_"], [class*=" voiceUser_"]),
+#app-mount :is([class^="side_"], [class*=" side_"]) :is([class^="item_"], [class*=" item_"]),
+#app-mount .container_J1Adu_,
+#app-mount .side_6zZYhF .item_6zZYhF {
+    transition:
+        background-color var(--list-item-transition),
+        color var(--list-item-transition),
+        box-shadow var(--list-item-transition);
+}
+
+#app-mount .wrapper_TNyK-N:hover .link_TNyK-N,
+#app-mount [data-list-item-id*="channels"]:hover,
+#app-mount :is([class^="interactive_"], [class*=" interactive_"]):not([class*="Selected"]):hover,
+#app-mount :is([class^="member_"], [class*=" member_"]):hover,
+#app-mount :is([class^="voiceUser_"], [class*=" voiceUser_"]):hover,
+#app-mount :is([class^="side_"], [class*=" side_"]) :is([class^="item_"], [class*=" item_"]):hover,
+#app-mount .container_J1Adu_:hover .layout_J1Adu_,
+#app-mount .side_6zZYhF .item_6zZYhF:hover {
+    background-color: rgb(255 255 255 / 0.10) !important;
+    color: #ffffff !important;
+    box-shadow: inset 2px 0 0 var(--blue-link);
+}
+#app-mount [data-list-item-id*="channels"]:hover :is([class^="link_"], [class*=" link_"]),
+#app-mount :is([class^="member_"], [class*=" member_"]):hover :is([class^="layout_"], [class*=" layout_"]) {
+    color: #ffffff;
+}
+
+#app-mount .wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N,
+#app-mount [data-list-item-id*="channels"]:is([class^="modeSelected_"], [class*=" modeSelected_"]),
+#app-mount :is([class^="modeSelected_"], [class*=" modeSelected_"]),
+#app-mount :is([class^="interactiveSelected_"], [class*=" interactiveSelected_"]),
+#app-mount .interactive_zln_tS.interactiveSelected_zln_tS,
+#app-mount :is([class^="member_"], [class*=" member_"]):is([class^="selected_"], [class*=" selected_"]),
+#app-mount .container_J1Adu_.selected_J1Adu_ .layout_J1Adu_,
+#app-mount :is([class^="side_"], [class*=" side_"]) :is([class^="item_"], [class*=" item_"]):is([class^="selected_"], [class*=" selected_"]),
+#app-mount .side_6zZYhF .item_6zZYhF.selected_6zZYhF {
+    background-color: color-mix(in srgb, var(--cobalt) 36%, transparent) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #ffffff;
+}
+
+#app-mount .wrapper_TNyK-N.modeSelected_TNyK-N:hover .link_TNyK-N,
+#app-mount :is([class^="modeSelected_"], [class*=" modeSelected_"]):hover,
+#app-mount :is([class^="interactiveSelected_"], [class*=" interactiveSelected_"]):hover,
+#app-mount .interactive_zln_tS.interactiveSelected_zln_tS:hover,
+#app-mount .side_6zZYhF .item_6zZYhF.selected_6zZYhF:hover {
+    background-color: color-mix(in srgb, var(--cobalt) 48%, transparent) !important;
+    box-shadow: inset 3px 0 0 #ffffff;
+}
+
+/* Add Server / Explore buttons */
+#app-mount :is([class^="circleIconButton_"], [class*=" circleIconButton_"]),
+#app-mount .circleIconButton_g8YUxD {
+    background-color: var(--ink-blue) !important;
+    color: var(--text-2) !important;
+    border: 1px solid var(--border);
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+#app-mount :is([class^="circleIconButton_"], [class*=" circleIconButton_"]):hover,
+#app-mount .circleIconButton_g8YUxD:hover {
+    background-color: var(--ink-blue-2) !important;
+    color: #ffffff !important;
+    border-color: #ffffff;
+}
+#app-mount :is([class^="circleIconButton_"], [class*=" circleIconButton_"]).selected,
+#app-mount .circleIconButton_g8YUxD.selected_g8YUxD {
+    background-color: color-mix(in srgb, var(--cobalt) 36%, transparent) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #ffffff;
+    border-color: var(--blue-link);
+}
+#app-mount :is([class^="circleIconButton_"], [class*=" circleIconButton_"]):hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]),
+#app-mount :is([class^="circleIconButton_"], [class*=" circleIconButton_"]).selected svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #ffffff !important;
+}
+
+/* ==========================================================================
+   Menus, autocomplete, quick switcher, modals & tooltips
+   ========================================================================== */
+#app-mount [role="menu"],
+#app-mount [role="dialog"],
+#app-mount :is([class^="menu_"], [class*=" menu_"]),
+#app-mount :is([class^="autocomplete_"], [class*=" autocomplete_"]),
+#app-mount :is([class^="quickswitcher_"], [class*=" quickswitcher_"]),
+#app-mount :is([class^="messagesPopoutWrap_"], [class*=" messagesPopoutWrap_"]),
+#app-mount .user-profile-popout:not(.custom-theme-background),
+#app-mount .user-profile-modal:not(.custom-theme-background),
+#app-mount .menu_M3qk4j,
+#app-mount .autocomplete_rg6La1,
+#app-mount .quickswitcher_ac6cb0,
+#app-mount .messagesPopoutWrap_6bgemo,
+#app-mount .outer_P1YEjQ.user-profile-popout:not(.custom-theme-background),
+#app-mount .root__KoJTP {
+    background-color: #000000 !important;
+    border: var(--border-thickness) solid var(--border) !important;
+    box-shadow: none !important;
+}
+
+#app-mount :is([class^="tooltip_"], [class*=" tooltip_"]),
+#app-mount .tooltip_3_v8qp,
+#app-mount .tooltip_ZDdyhE {
+    background-color: var(--ink-deep) !important;
+    border: var(--border-thickness) solid var(--border-active) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+
+/* Strip inner borders when Discord nests listboxes/menus inside dialogs or popouts */
+#app-mount [role="dialog"] [role="listbox"],
+/* (a nested [role="menu"] keeps its own paint: making it transparent left submenus see-through) */
+#app-mount :is([class^="autocomplete_"], [class*=" autocomplete_"]) [role="listbox"],
+#app-mount :is([class^="quickswitcher_"], [class*=" quickswitcher_"]) [role="listbox"] {
+    border: none !important;
+    background-color: transparent !important;
+}
+
+/* Active menu / autocomplete / quickswitcher rows: wash + clear-blue marker (never a full inversion) */
+#app-mount :is([class^="menu_"], [class*=" menu_"]) :is([class^="item_"], [class*=" item_"]):not([aria-disabled="true"]):is(:hover, :focus-visible, [class^="focused_"], [class*=" focused_"]),
+#app-mount .menu_M3qk4j .item_M3qk4j.focused_M3qk4j,
+#app-mount :is([class^="autocomplete_"], [class*=" autocomplete_"]) :is([class^="selected_"], [class*=" selected_"]),
+#app-mount .autocomplete_rg6La1 .selected_rg6La1,
+#app-mount :is([class^="quickswitcher_"], [class*=" quickswitcher_"]) :is([class^="resultFocused_"], [class*=" resultFocused_"]),
+#app-mount .quickswitcher_ac6cb0 .resultFocused_ac6cb0 {
+    background-color: rgb(255 255 255 / 0.10) !important;
+    color: #ffffff !important;
+    box-shadow: inset 2px 0 0 var(--blue-link);
+    border-radius: 0 !important;
+}
+#app-mount :is([class^="menu_"], [class*=" menu_"]) :is([class^="item_"], [class*=" item_"]):not([aria-disabled="true"]):is([aria-checked="true"], [class^="checked_"], [class*=" checked_"]),
+#app-mount :is([class^="autocomplete_"], [class*=" autocomplete_"]) :is([class^="selected_"], [class*=" selected_"]):is([aria-selected="true"][data-list-item-id], [class*="category_"]),
+#app-mount :is([class^="quickswitcher_"], [class*=" quickswitcher_"]) :is([class^="resultFocused_"], [class*=" resultFocused_"])[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--cobalt) 36%, transparent) !important;
+    box-shadow: inset 3px 0 0 #ffffff;
+    color: #ffffff !important;
+}
+/* only stroked shapes with their own fill follow the row colour; nothing else inside a row is forced */
+#app-mount :is([class^="menu_"], [class*=" menu_"]) :is([class^="item_"], [class*=" item_"]):not([aria-disabled="true"]):is(:hover, :focus-visible, [class^="focused_"], [class*=" focused_"]) svg :is(path, circle, rect, polygon)[fill="currentColor"] {
+    fill: #ffffff !important;
+}
+#app-mount :is([class^="menu_"], [class*=" menu_"]) :is([class^="item_"], [class*=" item_"]):not([aria-disabled="true"]):is(:hover, :focus-visible, [class^="focused_"], [class*=" focused_"]) :is(kbd, [class*="keybindShortcut_"] span, [class*="badge_"]) {
+    background-color: var(--ink) !important;
+    border-color: var(--border) !important;
+    color: var(--blue-ice) !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Search, pinned, inbox, forums, bot tags & composer toolbar
+   ========================================================================== */
+#app-mount :is([class^="searchResultsWrap_"], [class*=" searchResultsWrap_"]) {
+    background-color: #000000 !important;
+    border: var(--border-thickness) solid var(--border);
+    box-shadow: none !important;
+}
+#app-mount :is([class^="searchResultMessage_"], [class*=" searchResultMessage_"]):hover {
+    background-color: rgb(255 255 255 / 0.05);
+}
+#app-mount :is([class^="searchHeader_"], [class*=" searchHeader_"]),
+#app-mount :is([class^="searchBar_"], [class*=" searchBar_"]) :is([class^="queryContainer_"], [class*=" queryContainer_"]) {
+    border-bottom: 1px solid var(--border-light);
+}
+#app-mount :is([class^="searchResultTab_"], [class*=" searchResultTab_"]),
+#app-mount :is([class^="jumpButton_"], [class*=" jumpButton_"]),
+#app-mount :is([class^="jump_"], [class*=" jump_"]):is(button, [role="button"]) {
+    background-color: var(--ink-blue);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+#app-mount :is([class^="searchResultTab_"], [class*=" searchResultTab_"]):hover,
+#app-mount :is([class^="jumpButton_"], [class*=" jumpButton_"]):hover,
+#app-mount :is([class^="jump_"], [class*=" jump_"]):is(button, [role="button"]):hover {
+    background-color: var(--ink-blue-2);
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+#app-mount :is([class^="messageGroupWrapper_"], [class*=" messageGroupWrapper_"]) {
+    background-color: var(--panel) !important;
+    border: 1px solid var(--border-light) !important;
+}
+#app-mount :is([class^="messageGroupWrapper_"], [class*=" messageGroupWrapper_"]):hover {
+    border-color: var(--border) !important;
+}
+
+#app-mount :is([class^="mainCard_"], [class*=" mainCard_"]) {
+    background-color: var(--panel) !important;
+    border: 1px solid var(--border-light) !important;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+#app-mount :is([class^="mainCard_"], [class*=" mainCard_"]):hover {
+    border-color: #ffffff !important;
+    background-color: var(--elevated) !important;
+}
+#app-mount :is([class^="pill_"], [class*=" pill_"]):is(button, [role="button"]):not([class*="guilds_"] *) {
+    background-color: var(--ink-blue) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--blue-ice) !important;
+}
+#app-mount :is([class^="pill_"], [class*=" pill_"]):is(button, [role="button"]):not([class*="guilds_"] *):hover {
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+#app-mount :is([class^="pill_"], [class*=" pill_"]):is(button, [role="button"]):is([class*="selected_"], [aria-pressed="true"]):not([class*="guilds_"] *) {
+    background-color: var(--cobalt) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+/* Bot / app / webhook tags use violet to stand out from cobalt UI controls */
+#app-mount :is([class^="botTag_"], [class*=" botTag_"]) {
+    background-color: var(--violet) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--violet-bright);
+}
+
+#app-mount :is([class^="buttonsInner_"], [class*=" buttonsInner_"]) {
+    background-color: #000000 !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+}
+#app-mount :is([class^="buttonsInner_"], [class*=" buttonsInner_"]) [role="button"]:hover {
+    background-color: rgb(255 255 255 / 0.12) !important;
+    color: #ffffff !important;
+}
+
+#app-mount :is([class^="scrollableContainer_"], [class*=" scrollableContainer_"]) {
+    background-color: #000000 !important;
+    border-color: var(--border-light);
+}
+
+/* ==========================================================================
+   Members, friends, voice & call controls
+   ========================================================================== */
+#app-mount :is([class^="membersGroup_"], [class*=" membersGroup_"]) {
+    color: var(--text-5);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+#app-mount :is([class^="membersWrap_"], [class*=" membersWrap_"]),
+#app-mount :is([class^="peopleList_"], [class*=" peopleList_"]) {
+    background-color: #000000;
+}
+
+#app-mount :is([class^="callTile_"], [class*=" callTile_"]) {
+    background-color: var(--panel);
+    border: 1px solid var(--border-light);
+    transition: border-color 0.14s ease;
+}
+#app-mount :is([class^="callTile_"], [class*=" callTile_"]):hover {
+    border-color: #ffffff;
+}
+#app-mount :is([class^="soundboardContainer_"], [class*=" soundboardContainer_"]) button,
+#app-mount :is([class^="sound_"], [class*=" sound_"]):is(button, [role="button"]) {
+    background-color: var(--ink-blue);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+#app-mount :is([class^="soundboardContainer_"], [class*=" soundboardContainer_"]) button:hover,
+#app-mount :is([class^="sound_"], [class*=" sound_"]):is(button, [role="button"]):hover {
+    background-color: var(--ink-blue-2);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+#app-mount :is([class^="voiceStatus_"], [class*=" voiceStatus_"]),
+#app-mount :is([class^="connection_"], [class*=" connection_"]):is([class^="status_"], [class*=" status_"]) {
+    color: var(--text-4);
+}
+
+#app-mount :is([class^="redGlow_"], [class*=" redGlow_"]),
+#app-mount .container_g6VwXp .button_Y-8oZW.redGlow_Y-8oZW {
+    background-color: rgb(255 255 255 / 0.12) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+#app-mount :is([class^="redGlow_"], [class*=" redGlow_"]):is([class^="enabled_"], [class*=" enabled_"]):hover,
+#app-mount .container_g6VwXp .button_Y-8oZW.enabled_Y-8oZW.redGlow_Y-8oZW:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+#app-mount :is([class^="redGlow_"], [class*=" redGlow_"]):is([class^="enabled_"], [class*=" enabled_"]):hover svg :is(path, circle, rect, polygon)[fill]:not([fill="none"]) {
+    fill: #000000 !important;
+}
+
+/* ==========================================================================
+   Emoji, GIF & sticker pickers
+   ========================================================================== */
+#app-mount :is([class*="emojiPicker"], [class*="gifPicker"], [class*="stickerPicker"]) {
+    background-color: #000000 !important;
+    border: var(--border-thickness) solid var(--border);
+    box-shadow: none !important;
+}
+/* Avoid doubled frames inside the expression drawer wrapper */
+#app-mount [class*="contentWrapper_"] :is([class*="emojiPicker"], [class*="gifPicker"], [class*="stickerPicker"]) {
+    border: none !important;
+}
+#app-mount :is([class*="emojiPicker"], [class*="gifPicker"], [class*="stickerPicker"]) :is([class^="header_"], [class*=" header_"]),
+#app-mount :is([class*="emojiPicker"], [class*="gifPicker"], [class*="stickerPicker"]) [class*="category"] {
+    border-bottom: 1px solid var(--border-light);
+}
+#app-mount [class*="emojiItem"]:hover,
+#app-mount [class*="stickerItem"]:hover {
+    background-color: rgb(255 255 255 / 0.10) !important;
+}
+#app-mount [class*="gifTile"]:hover,
+#app-mount [class*="gifResult"]:hover {
+    box-shadow: inset 0 0 0 2px #ffffff;
+}
+#app-mount :is([class*="emojiPicker"], [class*="gifPicker"], [class*="stickerPicker"]) [class*="categoryItem"]:hover,
+#app-mount :is([class^="diversitySelector_"], [class*=" diversitySelector_"]) button:hover {
+    background-color: rgb(255 255 255 / 0.10);
+}
+
+/* ==========================================================================
+   Code blocks, embeds, reactions & typing bar
+   ========================================================================== */
+#app-mount :is([class^="markup_"], [class*=" markup_"]) pre,
+#app-mount .markup_SY_P2T pre {
+    border: 1px solid var(--border-light);
+    background: var(--ink-deep);
+}
+#app-mount :is([class^="markup_"], [class*=" markup_"]) code,
+#app-mount .markup_SY_P2T code {
+    background: var(--ink-deep);
+    border: 1px solid var(--border-light);
+    color: var(--blue-ice);
+}
+#app-mount :is([class^="markup_"], [class*=" markup_"]) pre > code,
+#app-mount .markup_SY_P2T pre > code {
+    border: none;
+    color: var(--text-3);
+}
+
+#app-mount code.hljs .hljs-keyword,
+#app-mount code.hljs .hljs-selector-tag { color: var(--violet-bright); }
+#app-mount code.hljs .hljs-string,
+#app-mount code.hljs .hljs-regexp { color: var(--blue-sky); }
+#app-mount code.hljs .hljs-number,
+#app-mount code.hljs .hljs-literal { color: var(--blue-ice); }
+#app-mount code.hljs .hljs-title,
+#app-mount code.hljs .hljs-function { color: var(--blue-link); }
+#app-mount code.hljs .hljs-comment { color: var(--text-5); }
+#app-mount code.hljs .hljs-addition {
+    background-color: rgb(100 200 255 / 0.16);
+    color: var(--blue-sky);
+}
+#app-mount code.hljs .hljs-deletion {
+    background-color: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+}
+
+#app-mount :is([class^="embedFull_"], [class*=" embedFull_"]),
+#app-mount .embedFull_v5eeZH {
+    background: var(--ink-deep) !important;
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--cobalt);
+}
+
+#app-mount [class*="attachmentContainer"] [class*="file_"],
+#app-mount [class*="attachment"] [class*="filename"] {
+    color: var(--text-3);
+}
+
+#app-mount :is([class^="reaction_"], [class*=" reaction_"]),
+#app-mount .reaction_MmKct8 {
+    background: var(--elevated);
+    border: 1px solid var(--border-light);
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+#app-mount :is([class^="reaction_"], [class*=" reaction_"]):hover,
+#app-mount .reaction_MmKct8:hover {
+    border-color: #ffffff;
+    background: rgb(255 255 255 / 0.10);
+}
+#app-mount :is([class^="reaction_"], [class*=" reaction_"]):is([class^="reactionMe_"], [class*=" reactionMe_"]),
+#app-mount .reaction_MmKct8.reactionMe_MmKct8 {
+    background: color-mix(in srgb, var(--cobalt) 36%, transparent);
+    border-color: var(--blue-link);
+}
+#app-mount :is([class^="reaction_"], [class*=" reaction_"]):is([class^="reactionMe_"], [class*=" reactionMe_"]) :is([class^="reactionCount_"], [class*=" reactionCount_"]),
+#app-mount .reaction_MmKct8.reactionMe_MmKct8 .reactionCount_MmKct8 {
+    color: #ffffff;
+}
+
+#app-mount :is([class^="typing_"], [class*=" typing_"]),
+#app-mount :is([class^="cooldownWrapper_"], [class*=" cooldownWrapper_"]) {
+    color: var(--text-4);
+}
+
+/* ==========================================================================
+   Scrollbars, sliders, media controls, switches & checkboxes
+   ========================================================================== */
+/* TUI scrollbars: one framed groove, a flat square thumb, and square arrow caps.
+   Discord's own variants only differ in thickness (auto 16px, thin 8px, ghost 14px,
+   hairline 4px) and paint rounded thumbs with transparent margins - all replaced here. */
+#app-mount ::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+}
+#app-mount :is([class^="thin_"], [class*=" thin_"])::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+#app-mount :is([class^="scrollbarGhostHairline_"], [class*=" scrollbarGhostHairline_"])::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+/* scrollers Discord marks as scrollbar-less reserve no gutter: forcing one on them
+   used to steal a strip of content from nested lists */
+#app-mount :is([class^="none_"], [class*=" none_"])::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+}
+#app-mount ::-webkit-scrollbar-track {
+    background: var(--panel) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 0 !important;
+}
+#app-mount ::-webkit-scrollbar-thumb {
+    background: var(--cobalt-2) !important;
+    background-clip: border-box !important;
+    border: 1px solid var(--blue-link) !important;
+    border-radius: 0 !important;
+}
+#app-mount ::-webkit-scrollbar-thumb:hover {
+    background: var(--blue-sky) !important;
+    border-color: #ffffff !important;
+}
+#app-mount ::-webkit-scrollbar-thumb:active {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+}
+#app-mount ::-webkit-scrollbar-corner {
+    background: #000000 !important;
+}
+
+/* Arrow caps (off with --scrollbar-arrows: off).
+   Chromium lays CSS-styled scrollbars out with BOTH buttons at BOTH ends (the classic
+   double-button placement); the two duplicates are hidden so only the start arrow
+   (up / left) and the end arrow (down / right) remain, like a text-mode scrollbar. */
+@property --scrollbar-arrows {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+@container body style(--scrollbar-arrows: on) {
+    #app-mount ::-webkit-scrollbar-button {
+        display: block;
+        width: 12px;
+        height: 12px;
+        box-sizing: border-box;
+        background: var(--panel) !important;
+        border: 1px solid var(--border-light) !important;
+        border-radius: 0 !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 6px 4px !important;
+    }
+    #app-mount :is([class^="thin_"], [class*=" thin_"])::-webkit-scrollbar-button {
+        width: 10px;
+        height: 10px;
+    }
+    #app-mount ::-webkit-scrollbar-button:vertical:start:increment,
+    #app-mount ::-webkit-scrollbar-button:vertical:end:decrement,
+    #app-mount ::-webkit-scrollbar-button:horizontal:start:increment,
+    #app-mount ::-webkit-scrollbar-button:horizontal:end:decrement {
+        display: none !important;
+    }
+    /* no caps where the bar is a hairline, inside the composer, or on a plain textarea (two caps in a 2-row bio) */
+    #app-mount :is([class^="scrollbarGhostHairline_"], [class*=" scrollbarGhostHairline_"])::-webkit-scrollbar-button,
+    #app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]) ::-webkit-scrollbar-button,
+    #app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"])::-webkit-scrollbar-button,
+    #app-mount textarea::-webkit-scrollbar-button {
+        display: none !important;
+    }
+    #app-mount ::-webkit-scrollbar-button:horizontal {
+        background-size: 4px 6px !important;
+    }
+
+    #app-mount ::-webkit-scrollbar-button:vertical:decrement { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='M0 4 3 0 6 4Z' fill='%239499ad'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:vertical:increment { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='M0 0h6L3 4Z' fill='%239499ad'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:horizontal:decrement { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 6'><path d='M4 0v6L0 3z' fill='%239499ad'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:horizontal:increment { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 6'><path d='M0 0v6l4-3z' fill='%239499ad'/></svg>") !important; }
+
+    #app-mount ::-webkit-scrollbar-button:hover {
+        background-color: var(--raised) !important;
+    }
+    #app-mount ::-webkit-scrollbar-button:vertical:decrement:hover { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='M0 4 3 0 6 4Z' fill='%23e6e8f0'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:vertical:increment:hover { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='M0 0h6L3 4Z' fill='%23e6e8f0'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:horizontal:decrement:hover { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 6'><path d='M4 0v6L0 3z' fill='%23e6e8f0'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:horizontal:increment:hover { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 6'><path d='M0 0v6l4-3z' fill='%23e6e8f0'/></svg>") !important; }
+
+    #app-mount ::-webkit-scrollbar-button:active {
+        background-color: var(--cobalt) !important;
+    }
+    #app-mount ::-webkit-scrollbar-button:vertical:decrement:active { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='M0 4 3 0 6 4Z' fill='%23ffffff'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:vertical:increment:active { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='M0 0h6L3 4Z' fill='%23ffffff'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:horizontal:decrement:active { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 6'><path d='M4 0v6L0 3z' fill='%23ffffff'/></svg>") !important; }
+    #app-mount ::-webkit-scrollbar-button:horizontal:increment:active { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 6'><path d='M0 0v6l4-3z' fill='%23ffffff'/></svg>") !important; }
+
+    /* TUI scrollbars are always there: Discord's "fade" scrollers (chat, channel list, members)
+       hide thumb and track until hover; a permanent bar with caps reads as a scrollbar, a bar of
+       just two floating caps does not. (off = Discord's fade semantics, square thumbs only) */
+    #app-mount ::-webkit-scrollbar-thumb,
+    #app-mount ::-webkit-scrollbar-track,
+    #app-mount ::-webkit-scrollbar-button {
+        visibility: visible !important;
+    }
+}
+
+#app-mount [class*="slider_"]:not(#vc-spotify-progress-bar) [class*="bar_"] {
+    height: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    background-color: #0a1024 !important;
+    border: 1px solid var(--border);
+    border-radius: 0 !important;
+    box-sizing: border-box;
+}
+#app-mount [class*="slider_"] [class*="barFill_"] {
+    background: linear-gradient(90deg, var(--cobalt), var(--blue-sky)) !important;
+    border-radius: 0 !important;
+}
+#app-mount [class*="slider_"]:not(#vc-spotify-progress-bar) [class*="grabber_"] {
+    width: 10px !important;
+    height: 18px !important;
+    margin-left: -5px !important;
+    margin-top: -9px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px var(--blue-link) !important;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+#app-mount [class*="slider_"]:not(#vc-spotify-progress-bar):hover [class*="grabber_"] {
+    background-color: var(--blue-sky) !important;
+    box-shadow: 0 0 0 1px #ffffff !important;
+}
+#app-mount #vc-spotify-progress-bar .bar_p3RiOL {
+    background-color: #0a1024 !important;
+    border: 1px solid var(--border);
+}
+
+#app-mount [class*="mediaBarWrapper_"],
+#app-mount [class*="mediaBarPreview_"] {
+    height: 6px !important;
+    background-color: #0a1024 !important;
+    border: 1px solid var(--border-light);
+    border-radius: 0 !important;
+}
+#app-mount [class*="mediaBarProgress_"] {
+    background-color: var(--blue-sky) !important;
+    border-radius: 0 !important;
+}
+#app-mount [class*="mediaBarGrabber_"] {
+    width: 10px !important;
+    height: 14px !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #000000 !important;
+}
+#app-mount [class*="waveform_"] [class*="played_"] {
+    background-color: var(--blue-sky) !important;
+}
+#app-mount [class*="waveform_"] [class*="unplayed_"] {
+    background-color: #3a3d4d !important;
+}
+
+#app-mount [class*="progressContainer_"] {
+    background-color: #0a1024 !important;
+    border: 1px solid var(--border);
+    border-radius: 0 !important;
+}
+#app-mount [class*="progressBar_"] {
+    background: linear-gradient(90deg, var(--cobalt), var(--violet-bright)) !important;
+    border-radius: 0 !important;
+}
+
+/* Native & Vencord switches */
+#app-mount .switchIndicator_9AraPt,
+#app-mount .vc-switch-container {
+    border-radius: 0 !important;
+    border: 2px solid var(--border) !important;
+    box-sizing: border-box;
+}
+#app-mount .switchIndicator_9AraPt[style*="rgba(0, 0, 0, 0.12)"],
+#app-mount .vc-switch-container:not(.vc-switch-checked) {
+    background-color: var(--raised) !important;
+}
+#app-mount .vc-switch-container.vc-switch-checked {
+    background-color: var(--cobalt-2) !important;
+    border-color: #ffffff !important;
+}
+#app-mount .switchIndicator_9AraPt .thumb_9AraPt > rect,
+#app-mount .vc-switch-container .vc-switch-slider rect[fill="white"] {
+    rx: 0px !important;
+    fill: #c6cada !important;
+}
+#app-mount .vc-switch-container.vc-switch-checked .vc-switch-slider rect[fill="white"] {
+    fill: #ffffff !important;
+}
+
+#app-mount [class*="checkbox_"] {
+    border-radius: 0 !important;
+    border: 2px solid var(--border);
+}
+#app-mount [class*="checkbox_"][class*="checked_"] {
+    background-color: var(--cobalt-2) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+#app-mount .radioIndicator_oJuRbG {
+    border-radius: 0 !important;
+    border-width: 2px !important;
+}
+
+/* Scope strictly to the 4px unread channel pip inside channel rows */
+#app-mount [data-list-item-id*="channels"] :is([class^="unread_"], [class*=" unread_"]):not([class*="unreadPill"]):not([class*="unreadBar"]):not([class*="unreadMention"]):not([class*="unreadBottom"]):not([class*="unreadTop"]):not([class*="Divider"]):not([class*="Wrapper"]),
+#app-mount .unread_TNyK-N {
+    border-radius: 0 !important;
+    width: 4px !important;
+    height: 10px !important;
+    margin-top: -5px !important;
+    background-color: var(--blue-sky) !important;
+    box-shadow: 0 0 0 1px #000000;
+}
+
+/* Thread & reply spines */
+#app-mount [class*="spine_"],
+#app-mount [class*="repliedMessage_"]::before {
+    border-color: var(--border) !important;
+    border-radius: 0 !important;
+}
+#app-mount [class*="message_"]:hover [class*="repliedMessage_"]::before {
+    border-color: var(--blue-link) !important;
+}
+
+/* Voice speaking ring, ping bars & live badge */
+#app-mount [class*="avatarSpeaking_"],
+#app-mount [class*="border_"][class*="speaking_"] {
+    box-shadow: inset 0 0 0 2px var(--blue-sky), 0 0 0 1px #ffffff !important;
+    border-radius: 0 !important;
+}
+#app-mount [class*="ping_"] path,
+#app-mount [class*="ping_"] rect {
+    fill: var(--blue-sky) !important;
+}
+#app-mount [class*="live_"],
+#app-mount [class*="liveSmall_"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    font-weight: 500 !important;
+}
+
+/* Spoilers & keybind caps */
+#app-mount [class*="spoilerContent_"] {
+    border-radius: 0 !important;
+    border: 1px solid var(--border);
+}
+#app-mount [class*="spoilerContent_"][class*="hidden_"] {
+    background-color: #101936 !important;
+}
+#app-mount [class*="spoilerContent_"][class*="hidden_"]:hover {
+    background-color: #192957 !important;
+    border-color: #ffffff;
+}
+#app-mount [class*="keybindShortcut_"] span,
+#app-mount kbd {
+    background-color: var(--ink-blue) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 -2px 0 var(--border-light) !important;
+    color: #ffffff !important;
+}
+
+/* Settings cards */
+#app-mount :is([class^="cardPrimary_"], [class*=" cardPrimary_"]),
+#app-mount :is([class^="accountProfileCard_"], [class*=" accountProfileCard_"]) {
+    background-color: var(--panel) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+/* ==========================================================================
+   Message states, disabled controls, skeletons & focus ring
+   ========================================================================== */
+#app-mount button:disabled,
+#app-mount button[aria-disabled="true"],
+#app-mount [role="button"][aria-disabled="true"] {
+    background-color: var(--panel) !important;
+    border: 1px dashed #3b3e4d !important;
+    color: var(--text-disabled) !important;
+    opacity: 0.72 !important;
+    cursor: not-allowed !important;
+}
+
+#app-mount :is([class^="message_"], [class*=" message_"]):hover {
+    box-shadow: inset 2px 0 0 var(--border-light);
+}
+#app-mount :is([class^="mentioned_"], [class*=" mentioned_"]) {
+    box-shadow: inset 3px 0 0 var(--cobalt-2) !important;
+}
+#app-mount :is([class^="replying_"], [class*=" replying_"]) {
+    box-shadow: inset 3px 0 0 var(--border-active) !important;
+}
+
+#app-mount :is([class*="edited_"], [class*="timestamp_"]) {
+    color: var(--text-5);
+}
+#app-mount :is([class^="message_"], [class*=" message_"]):hover :is([class*="edited_"], [class*="timestamp_"]) {
+    color: var(--text-4);
+}
+
+#app-mount :is([class^="skeleton_"], [class*=" skeleton_"]) {
+    background-color: var(--elevated) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#app-mount :is([class^="role_"], [class*=" role_"]):not([class*="roleIcon"]):not([class*="roleDot"]):not([class*="roleName"]):not([class*="roleRemove"]) {
+    border: 1px solid #3a3d4d;
+    background-color: var(--panel);
+}
+
+#app-mount :is([class^="emptyState_"], [class*=" emptyState_"], [class*="noResults_"]) {
+    color: var(--text-4);
+}
+
+#app-mount :is([class^="connection_"], [class*=" connection_"]) {
+    border-left: 2px solid var(--blue-sky);
+    padding-left: 6px;
+}
+
+#app-mount :focus-visible {
+    outline: 2px solid var(--blue-sky) !important;
+    outline-offset: 1px;
+}
+/* Text editors live inside framed, clipping containers (the composer's scroller cuts an
+   outline off at its top and bottom edges, which left two stray blue bars at the sides of
+   the composer every time you clicked in to type). The frame itself shows focus. */
+#app-mount :is([class^="channelTextArea_"], [class*=" channelTextArea_"]) :is([role="textbox"], [contenteditable="true"]),
+#app-mount :is([class^="searchBar_"], [class*=" searchBar_"]) :is(input, [role="textbox"], [contenteditable="true"]),
+#app-mount :is([class^="slateTextArea_"], [class*=" slateTextArea_"]) {
+    outline: none !important;
+}
+
+/* ==========================================================================
+   Role colours -> palette
+   Discord writes a member's role colour as an INLINE style on the name wrapper
+   ([class*="nameContainer_"]: message headers, replies, the member list, typing, DMs;
+   mention pills in messages are recoloured by the markup mention rule). An inline colour
+   beats any selector, so the remap paints the glyphs through -webkit-text-fill-color
+   (inline `color` only matters for currentColor).
+   Relative colour syntax reads that inline colour (currentcolor) and folds it into the
+   palette: hue -> 230-302deg (blue -> violet), chroma capped, lightness lifted or capped,
+   so every name stays readable on black. Dark "invisible" roles become visible too.
+   --role-colours: mapped | uniform | native
+   ========================================================================== */
+@property --role-colours {
+    syntax: 'native | mapped | uniform';
+    inherits: false;
+    initial-value: mapped;
+}
+
+@container body style(--role-colours: mapped) {
+    @supports (color: oklch(from currentcolor l c h)) {
+        #app-mount :is([class^="nameContainer_"], [class*=" nameContainer_"])[style] {
+            -webkit-text-fill-color: oklch(from currentcolor clamp(0.68, l, 0.93) min(c, 0.12) calc(h * 0.2 + 230));
+        }
+    }
+    @supports not (color: oklch(from currentcolor l c h)) {
+        /* clients without relative colour syntax (Chromium < 119): one flat palette colour */
+        #app-mount :is([class^="nameContainer_"], [class*=" nameContainer_"])[style] {
+            -webkit-text-fill-color: var(--blue-ice);
+        }
+    }
+    /* Nitro name-effect gradients are inline --custom-gradient-color-* values: palette them too */
+    #app-mount [style*="--custom-gradient-color-1"] {
+        --custom-gradient-color-1: var(--violet-bright) !important;
+        --custom-gradient-color-2: var(--blue-sky) !important;
+        --custom-gradient-color-3: var(--blue-link) !important;
+    }
+}
+@container body style(--role-colours: uniform) {
+    #app-mount :is([class^="nameContainer_"], [class*=" nameContainer_"])[style] {
+        -webkit-text-fill-color: var(--text-1);
+    }
+    #app-mount [style*="--custom-gradient-color-1"] {
+        --custom-gradient-color-1: var(--text-1) !important;
+        --custom-gradient-color-2: var(--text-1) !important;
+        --custom-gradient-color-3: var(--text-1) !important;
+    }
+}
+
+@keyframes s24FadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@container body style(--animations: on) {
+    .menu_M3qk4j,
+    .tooltip_3_v8qp,
+    .tooltip_ZDdyhE,
+    .popover_DpHsW6,
+    :is([class^="menu_"], [class*=" menu_"]),
+    :is([class^="popover_"], [class*=" popover_"]),
+    :is([class^="tooltip_"], [class*=" tooltip_"]) {
+        animation: s24FadeIn 0.1s ease-out;
+    }
+}
+
+
+/* ==========================================================================
+   Layout & state fixes
+   - system24's list hover animation slides rows sideways (10-18px margin on hover).
+     Rows now stay put; the wash + marker carries the hover.
+   - Link-styled brand buttons used the brand fill colour as text colour (cobalt on
+     black, ~2.9:1); they now use the link colour.
+   - Filled brand buttons keep a white icon regardless of which brand ladder token the
+     icon inherits.
+   ========================================================================== */
+#app-mount .wrapper_TNyK-N:hover .link_TNyK-N,
+#app-mount .side_6zZYhF .item_6zZYhF:hover,
+#app-mount :is([class^="side_"], [class*=" side_"]) :is([class^="item_"], [class*=" item_"]):hover,
+#app-mount :is([class^="container_"], [class*=" container_"]).memberHover_ > :is([class^="layout_"], [class*=" layout_"]),
+#app-mount [class*="member_"][class*="hovered_"],
+#app-mount [data-list-item-id*="channels"]:hover,
+#app-mount :is([class^="channel_"], [class*=" channel_"]):is([class*="interactive_"]):hover,
+#app-mount .channel_zln_tS:hover,
+#app-mount .container_J1Adu_:hover,
+#app-mount :is([class^="interactive_"], [class*=" interactive_"]):hover {
+    margin-left: 0 !important;
+    will-change: auto !important;
+    transition:
+        background-color var(--list-item-transition),
+        color var(--list-item-transition),
+        box-shadow var(--list-item-transition) !important;
+}
+#app-mount .wrapper_TNyK-N:hover .unread_TNyK-N,
+#app-mount [data-list-item-id*="channels"]:hover :is([class^="unread_"], [class*=" unread_"]) {
+    margin-left: -4px !important;
+}
+#app-mount :is([class^="lookLink_"], [class*=" lookLink_"]):is([class^="colorBrand_"], [class*=" colorBrand_"]),
+#app-mount :is([class^="lookLink_"], [class*=" lookLink_"]):is([class^="colorLink_"], [class*=" colorLink_"]),
+#app-mount .button_9OQtot.lookLink_9OQtot.colorBrand_9OQtot {
+    color: var(--blue-link) !important;
+}
+#app-mount :is([class^="lookLink_"], [class*=" lookLink_"]):is([class^="colorBrand_"], [class*=" colorBrand_"]):hover,
+#app-mount .button_9OQtot.lookLink_9OQtot.colorBrand_9OQtot:hover {
+    color: var(--blue-ice) !important;
+}
+#app-mount :is([class^="lookLink_"], [class*=" lookLink_"]):is([class^="colorRed_"], [class*=" colorRed_"]),
+#app-mount .button_9OQtot.lookLink_9OQtot.colorRed_9OQtot {
+    color: #ffffff !important;
+}
+#app-mount :is([class^="button_"], [class*=" button_"]):is([class*="colorBrand_"]):not([class*="lookLink_"]):not([class*="lookBlank_"]):not([class*="lookOutline_"]) {
+    background-color: var(--cobalt) !important;
+    color: #ffffff !important;
+}
+#app-mount :is([class^="button_"], [class*=" button_"]):is([class*="colorBrand_"]):not([class*="lookLink_"]):not([class*="lookBlank_"]):not([class*="lookOutline_"]) svg {
+    color: #ffffff !important;
+}
+#app-mount :is([class^="button_"], [class*=" button_"]):is([class*="colorBrand_"]):not([class*="lookLink_"]):not([class*="lookBlank_"]):not([class*="lookOutline_"]):hover {
+    background-color: var(--cobalt-2) !important;
+}
+/* typing indicator must paint above the message list strip it sits in */
+#app-mount :is([class^="typing_"], [class*=" typing_"]) {
+    z-index: 2;
+}
+/* the subtitle bar clips its own top border, so its label would be cut off */
+#app-mount :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) {
+    overflow: visible !important;
+}
+/* App title bar must not cover panel labels that straddle the top border */
+#app-mount [class^="bar_"] {
+    background-color: transparent !important;
+}
+/* Keep hover transitions paint-only everywhere in lists */
+#app-mount :is([class^="member_"], [class*=" member_"]),
+#app-mount :is([class^="voiceUser_"], [class*=" voiceUser_"]),
+#app-mount .channel_zln_tS {
+    transition:
+        background-color var(--list-item-transition),
+        color var(--list-item-transition),
+        box-shadow var(--list-item-transition) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
